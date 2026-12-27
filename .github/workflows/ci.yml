@@ -14,4 +14,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run typecheck
       - run: npm test
+      - run: npm run test:pack
+      - run: npx playwright install --with-deps chromium --only-shell
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: .cache/playwright
+      - run: npm run test:browser
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: .cache/playwright
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: component-preview
+          path: artifacts/preview
+          if-no-files-found: ignore

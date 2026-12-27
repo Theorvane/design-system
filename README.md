@@ -1,3 +1,185 @@
+# Theorvane React components · 2.1.0
+
+Drop-in React + TypeScript components built on [Radix UI Primitives](https://www.radix-ui.com/primitives), styled with the unchanged Signal Magenta/Pink v2 tokens. The 2.1.0 release adds components without renaming or changing any token, palette value, or token metadata version.
+
+## Install and entry points
+
+This repository is not published to npm yet. Build a package from a reviewed checkout, then install the generated tarball in your product:
+
+```sh
+npm ci
+npm run build
+npm pack
+# In the consuming application:
+npm install /path/to/theorvane-design-system-2.1.0.tgz
+```
+
+Peer dependencies: **React and React DOM `^18.2.0 || ^19.0.0`**. Both React 18 and 19 are tested with strict TypeScript and server rendering. Use the same React version for both peers. Components ship as strict ESM JavaScript and `.d.ts` declarations; there is no CommonJS entry. Radix, CVA, clsx, and tailwind-merge are declared runtime dependencies. No fonts or icon package is required.
+
+| Entry | Purpose |
+| --- | --- |
+| `@theorvane/design-system` or `/components` | Typed React component exports, `buttonVariants`, `badgeVariants`, `cva`, `Slot`, `cn` |
+| `/styles.css` | Component styles; imports the standalone token CSS once |
+| `/tokens.css` | Tokens only, no React or component styles |
+| `/tokens.json` | Unchanged DTCG v2.0.0 palette and semantic tokens |
+| `/tailwind.css` | Tailwind v4 `@theme inline` mapping; not a JavaScript preset |
+| `/utils` | `cn()` without a client boundary |
+
+Import styles once at the application root. All component CSS classes are namespaced `tv-`; no global reset is applied. `cn()` combines clsx conditions and resolves Tailwind conflicts. Class overrides are supported; use a later stylesheet or cascade layer for custom CSS rules.
+
+## React / Vite
+
+```tsx
+import '@theorvane/design-system/styles.css';
+import { Button, Card, CardContent, Field, Input } from '@theorvane/design-system';
+
+export function App() {
+  return <Card><CardContent>
+    <Field id="workspace-name" label="Workspace name" description="Visible to your team." required>
+      <Input placeholder="Studio" />
+    </Field>
+    <Button onClick={() => console.log('save')}>Save workspace</Button>
+  </CardContent></Card>;
+}
+```
+
+For Next.js App Router, import CSS in `app/layout.tsx` and render interactive examples from a client component:
+
+```tsx
+// app/layout.tsx
+import '@theorvane/design-system/styles.css';
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return <html lang="en" data-theme="dark"><body>{children}</body></html>;
+}
+```
+
+```tsx
+// app/workspace-actions.tsx
+'use client';
+import { Button, Dialog, DialogTrigger, DialogContent, DialogTitle,
+  DialogDescription, DialogClose } from '@theorvane/design-system';
+
+export function WorkspaceActions() {
+  return <Dialog>
+    <DialogTrigger asChild><Button>New workspace</Button></DialogTrigger>
+    <DialogContent>
+      <DialogTitle>Create a workspace</DialogTitle>
+      <DialogDescription>Invite your team after setup.</DialogDescription>
+      <DialogClose asChild><Button>Done</Button></DialogClose>
+    </DialogContent>
+  </Dialog>;
+}
+```
+
+The compiled component entry and component modules retain `"use client"`; the package is not an RSC-only component library. No Next.js dependency is required, and the generic consumer SSR tests do not certify an entire Next.js application.
+
+## Themes and Tailwind v4
+
+Light is the default; an unoverridden system dark preference switches automatically. Set `data-theme="light"`, `data-theme="dark"`, or `.dark` on **`<html>`** for consistent document-body portals. Do not set contradictory theme selectors on the same element. All foregrounds, backgrounds, focus rings, and status surfaces consume CSS variables, including dark variants. Reduced-motion preference disables component animations and transitions.
+
+For a scoped theme, pass a themed DOM element to the `container` prop of portaled `*Content` components. Dialog/Sheet content includes its own Portal and Overlay; Select content includes Portal, Viewport, and scroll buttons. Popover, Tooltip, DropdownMenu, and ContextMenu content include their Portal. Do not wrap them in an additional Radix Portal.
+
+The component stylesheet defines a document-level portal scale: `--tv-layer-modal-overlay` (80), `--tv-layer-modal-content` (81), `--tv-layer-floating` (90; Select, Popover, DropdownMenu, ContextMenu and submenus), `--tv-layer-tooltip` (100), and `--tv-layer-toast` (110). This keeps body-portaled floating controls above Dialog, AlertDialog, and Sheet surfaces. Override the scale as a group when integrating with application layers, preserving this order. These component layer variables do not change the canonical v2 token files.
+
+```css
+@import "tailwindcss";
+@import "@theorvane/design-system/tailwind.css";
+@import "@theorvane/design-system/styles.css";
+```
+
+The theme mapping supplies `bg-tv-accent`, `text-tv-accent-fg`, `ring-tv-ring`, raw `tv-pink-*` colors, `font-sans` / `font-mono`, and radius utilities. Token files can also be consumed independently of React.
+
+## Component inventory
+
+All DOM-facing wrappers forward refs and preserve the corresponding Radix or native props. Component roots, providers, groups, and triggers that need no extra styling retain the Radix API. Use trigger `asChild` with `Button` / `IconButton` for the shared visual treatment. `IconButton` requires an `aria-label`. Native controls do not accept `asChild` because they must keep their form semantics.
+
+| Family | Exports / composition |
+| --- | --- |
+| Actions | `Button` (primary, secondary, ghost, danger, outline; sm/md/lg; loading), `IconButton`, `buttonVariants` |
+| Identity and surfaces | `Badge` (neutral/brand/success/warning/danger/info), `Avatar` + `AvatarImage` / `AvatarFallback`, `Separator`, `Kbd`, `Card` + `CardHeader` / `CardTitle` / `CardDescription` / `CardContent` / `CardFooter` |
+| Loading | `Skeleton`, `Spinner` (screen-reader label), determinate/indeterminate `Progress` |
+| Text fields | `Input`, `Textarea`, Radix `Label`, `Field` with label/description/error/required |
+| Choice controls | Radix `Checkbox`, `RadioGroup` + `RadioGroupItem`, `Switch`, `Slider` (one or multiple thumbs; horizontal/vertical) |
+| Select | `Select`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectGroup`, `SelectLabel`, `SelectItem`, `SelectSeparator` |
+| Dialog | `Dialog`, `DialogTrigger`, `DialogContent`, `DialogTitle`, `DialogDescription`, `DialogClose` |
+| Alert dialog | `AlertDialog`, `AlertDialogTrigger`, `AlertDialogContent`, `AlertDialogTitle`, `AlertDialogDescription`, `AlertDialogAction`, `AlertDialogCancel` |
+| Floating content | `Popover`, `PopoverTrigger`, `PopoverAnchor`, `PopoverContent`, `PopoverClose`; `TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipContent` |
+| Menus | `DropdownMenu` / `ContextMenu`, corresponding `Trigger`, `Content`, `Item`, `Label`, `Separator`, `Group`, `CheckboxItem`, `RadioGroup`, `RadioItem`, `Sub`, `SubTrigger`, `SubContent` |
+| Disclosure | `Collapsible`, `CollapsibleTrigger`, `CollapsibleContent`; `Accordion`, `AccordionItem`, `AccordionTrigger` (includes Header), `AccordionContent` |
+| Sheet / drawer | `Sheet`, `SheetTrigger`, `SheetContent` (left/right/bottom), `SheetTitle`, `SheetDescription`, `SheetClose`; matching `Drawer*` aliases |
+| Navigation | `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent`; `ScrollArea` (includes viewport/scrollbars); `Breadcrumb`, `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink`, `BreadcrumbPage`, `BreadcrumbSeparator` |
+| Feedback | `Alert` / `Callout` (status variants), `EmptyState` (title/description/icon/action) |
+| Notifications | `ToastProvider`, `Toast`, `ToastTitle`, `ToastDescription`, `ToastAction` (Radix `altText` required), `ToastClose`, `ToastViewport` |
+| Utilities | `cn`, `cva`, `VariantProps`, `Slot` (Radix namespace: `Slot.Root`) |
+
+### Forms and errors
+
+Wrap exactly one input-like control in `Field`. The wrapper owns the control ID; pass `id` to `Field` instead of its child. `Input`, `Textarea`, `Checkbox`, `Switch`, and `SelectTrigger` automatically inherit the ID and description/error connections. Caller-supplied `aria-describedby` IDs are preserved. Field errors set `aria-invalid` and render an announced error message. Use native `fieldset` / `legend` and explicit labels for grouped radios or multiple controls. Label every Slider using `aria-label` or `aria-labelledby` (each thumb gets a name); label Progress with its purpose.
+
+```tsx
+import { Field, Input, Select, SelectTrigger, SelectValue, SelectContent,
+  SelectItem } from '@theorvane/design-system';
+
+<Field id="email" label="Email" description="Use a work address." error="Enter a valid email." required>
+  <Input type="email" autoComplete="email" />
+</Field>
+
+<Field label="Region" required>
+  <Select defaultValue="us" required name="region">
+    <SelectTrigger><SelectValue placeholder="Choose a region" /></SelectTrigger>
+    <SelectContent><SelectItem value="us">United States</SelectItem><SelectItem value="eu">Europe</SelectItem></SelectContent>
+  </Select>
+</Field>
+```
+
+Loading buttons retain their accessible name, set `aria-busy`, and block activation. Disabled slotted links retain discoverability with `aria-disabled` and block click/keyboard activation. Provide visible loading or error text for longer operations; a `Skeleton` is decorative, so mark its containing region `aria-busy` and provide a label as appropriate.
+
+### Toasts and composition
+
+```tsx
+import { useState } from 'react';
+import { Button, ToastProvider, Toast, ToastTitle, ToastDescription,
+  ToastClose, ToastViewport } from '@theorvane/design-system';
+
+export function SaveAction() {
+  const [open, setOpen] = useState(false);
+  return <ToastProvider>
+    <Button onClick={() => setOpen(true)}>Save</Button>
+    <Toast open={open} onOpenChange={setOpen}>
+      <ToastTitle>Saved</ToastTitle><ToastDescription>Changes are synchronized.</ToastDescription>
+      <ToastClose>Dismiss</ToastClose>
+    </Toast>
+    <ToastViewport />
+  </ToastProvider>;
+}
+```
+
+Use one `ToastProvider` and `ToastViewport` per application notification region. Wrap tooltips in `TooltipProvider`. Dialogs, alert dialogs, and sheets require a title and useful description (or explicitly set `aria-describedby={undefined}` where a description is inappropriate). Choose `Alert`'s default `role="status"` for routine information and `role="alert"` for urgent errors. Pass descriptive alternative text to `AvatarImage`, or use an empty alt when adjacent text already identifies the person.
+
+### Accessibility and identifying boundaries
+
+The 70 existing text-contrast assertions are unchanged. Eighteen additional assertions cover ring, accent, and muted-control boundaries against each light/dark surface at **3:1**. Inputs and unselected controls use `fgMuted` boundaries. Focus indicators use a two-pixel Signal Magenta outline with a three-pixel gap, keeping the ring adjacent to the surrounding surface rather than the accent fill.
+
+`border`, `borderStrong`, and `accentSoftBorder` are **decorative** and may not identify a control or selection alone. Use `accent` or `fgMuted` when a boundary carries meaning; pair selection color with a checkmark, text, or shape. Decorative separators/cards are intentionally subtle. The danger button uses the already-verified danger foreground on its paired soft surface rather than assuming white text is accessible on every status fill.
+
+## Verification and preview
+
+`npm test` builds ESM/declarations, checks token parity and 70 text + 18 non-text contrasts, then runs Vitest/Testing Library interaction and axe structural tests. `npm run test:pack` creates a tarball, verifies only intended files ship, installs it into an isolated consumer, and checks strict TypeScript + ESM/SSR/CSS/JSON with both React 18 and 19. `npm run test:browser` builds the **real packaged components** into a standalone preview, runs Chromium at 1440px and 390px in both themes, and checks computed colors, keyboard focus rings, reduced motion, axe WCAG rules, portal placement, overflow, and console errors.
+
+The browser test saves `artifacts/preview/preview.html`, screenshots, and `verification.json`. Override output with `THEORVANE_PREVIEW_DIR`. The HTML is self-contained and interactive; open it directly to inspect the library. CI uploads this preview as the `component-preview` artifact. Browser tests require Playwright Chromium; on Linux install with `npx playwright install --with-deps chromium --only-shell`. These checks cover the showcase and documented compositions, not every downstream application state or arbitrary token combination.
+
+The same Chromium run also checks 12 nested-portal configurations (both themes and viewport sizes, inside Dialog/AlertDialog/Sheet). Each checks six floating surfaces with `elementFromPoint`, verifies layer order and default body portals, and uses real pointer actions to select Beta and activate Popover, DropdownMenu, ContextMenu, and Toast actions; Tooltip is checked as a non-interactive surface. Evidence is saved in `layer-verification.json` and `layers-*.png`. Open `preview.html?layers=1&theme=dark&modal=dialog` (or `alert` / `sheet`) to inspect the regression composition interactively.
+
+## Product migration
+
+- **Graphstead:** import styles once at the web root; adopt actions/fields/dialogs incrementally while preserving existing editor behavior. Replace duplicated wrappers only after keyboard/focus checks in the product.
+- **IAMRouter:** start with provider forms, navigation, status badges, menus, and Playground actions. Keep upstream health meanings separate from brand color.
+- **OpenScene:** preserve the dark editing canvas, timeline controls, shortcuts, and existing release gates. **OpenScene 0.12.0 stays held**; adopting components does not authorize a release.
+
+Existing token-only imports keep working. Package version **2.1.0** describes the added component API; canonical token metadata deliberately remains **2.0.0**. No product repository or live service is changed by this package. No npm publication is performed. The package remains MIT licensed.
+
+---
+
 # Theorvane Signal Magenta/Pink
 
 Shared Signal Magenta / Pink and Obsidian tokens for Graphstead, IAMRouter, and OpenScene. Version **2.0.0** switches from v1 Signal Orange to the Theorvane-matched Signal Magenta/Pink palette (`#FF4D94` / `#EA1C6F` / `#C8135B`) and separates brand marks from accessible interface text.
@@ -95,10 +277,16 @@ These are integration guides, not claims that downstream work has shipped. This 
 
 ## Validation and releases
 
-Node 22+, zero runtime dependencies, no install step required:
+Node 22+ for development. Token files remain standalone; React components use the declared Radix and utility dependencies. Install the lockfile before verification:
 
 ```sh
+npm ci
+npm run build
+npm run typecheck
 npm test
+npm run test:pack
+PLAYWRIGHT_BROWSERS_PATH=.cache/playwright npx playwright install chromium --only-shell
+PLAYWRIGHT_BROWSERS_PATH=.cache/playwright npm run test:browser
 ```
 
 Validation checks JSON structure and color values, exact CSS names and values in every theme block, Tailwind import and complete mapping, package exports, and WCAG 2.1 contrast. GitHub Actions workflow **CI** runs **Validate tokens and WCAG AA** for pushes to `main` and pull requests.
