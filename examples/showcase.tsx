@@ -36,11 +36,11 @@ function App() {
             </UI.Button>
           </header>
           <section className="intro" id="top">
-            <UI.Badge variant="brand">COMPONENT LIBRARY · 2.2.0</UI.Badge>
+            <UI.Badge variant="neutral">COMPONENT LIBRARY · 2.3.0</UI.Badge>
             <h1>
-              Soft edges.
+              Less noise.
               <br />
-              Sharp thinking.
+              More focus.
             </h1>
             <p className="intro-copy">
               Accessible foundations for thoughtful products. Built with Radix,
@@ -55,13 +55,6 @@ function App() {
               </span>
             </div>
           </section>
-          <div className="palette-strip">
-            {["700", "600", "500", "400", "300", "200"].map((step) => (
-              <div key={step} style={{ background: `var(--tv-pink-${step})` }}>
-                <span className="tv-sr-only">Pink {step}</span>
-              </div>
-            ))}
-          </div>
           <div className="section-heading">
             <div>
               <span className="eyebrow">THE INTERACTION TOOLKIT</span>
@@ -81,7 +74,7 @@ function App() {
               </UI.CardHeader>
               <UI.CardContent className="stack">
                 <div className="row">
-                  <UI.Button>Primary</UI.Button>
+                  <UI.Button variant="secondary">Default action</UI.Button>
                   <UI.Button variant="secondary">Secondary</UI.Button>
                   <UI.Button variant="outline">Outline</UI.Button>
                 </div>
@@ -93,10 +86,10 @@ function App() {
                   </UI.IconButton>
                 </div>
                 <div className="row">
-                  <UI.Button loading size="sm">
+                  <UI.Button loading size="sm" variant="secondary">
                     Saving
                   </UI.Button>
-                  <UI.Button disabled size="sm">
+                  <UI.Button disabled size="sm" variant="secondary">
                     Disabled
                   </UI.Button>
                   <UI.Spinner />
@@ -168,10 +161,10 @@ function App() {
                 </UI.Field>
                 <div className="row between">
                   <UI.Label htmlFor="sync">Automatic sync</UI.Label>
-                  <UI.Switch id="sync" defaultChecked />
+                  <UI.Switch id="sync" />
                 </div>
                 <div className="row">
-                  <UI.Checkbox id="updates" defaultChecked />
+                  <UI.Checkbox id="updates" />
                   <UI.Label htmlFor="updates">Keep me updated</UI.Label>
                 </div>
                 <UI.Label htmlFor="volume-label">Preview volume</UI.Label>

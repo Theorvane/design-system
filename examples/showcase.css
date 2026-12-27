@@ -36,8 +36,8 @@ textarea {
   text-decoration: none;
 }
 .brand-symbol {
-  background: var(--tv-accent);
-  color: var(--tv-accent-fg);
+  background: var(--tv-surface-elevated);
+  color: var(--tv-fg);
   width: 28px;
   height: 28px;
   border-radius: 8px;
@@ -89,13 +89,6 @@ textarea {
 .caption {
   font-size: 12px;
   line-height: 1.5;
-}
-.palette-strip {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  height: 8px;
-  border-radius: var(--tv-ui-radius-pill);
-  overflow: hidden;
 }
 .section-heading {
   display: flex;
@@ -171,28 +164,13 @@ textarea {
   position: relative;
   padding-block: 76px 64px;
 }
-.intro::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  width: min(50vw, 500px);
-  height: 400px;
-  top: 0;
-  left: 160px;
-  background: radial-gradient(
-    ellipse,
-    color-mix(in srgb, var(--tv-accent) 5%, transparent),
-    transparent 68%
-  );
-  pointer-events: none;
-}
 .intro h1 {
   letter-spacing: -0.06em;
   font-weight: 600;
 }
 .intro > .tv-badge {
   padding: 0.4375rem 0.75rem;
-  border: 1px solid color-mix(in srgb, var(--tv-accent) 12%, transparent);
+  border: 1px solid var(--tv-ui-hairline);
 }
 .section-heading {
   padding-top: 56px;
@@ -204,7 +182,7 @@ textarea {
   padding: 0 30px 30px;
 }
 .component-grid .eyebrow {
-  color: var(--tv-accent);
+  color: var(--tv-fg-muted);
   letter-spacing: 0.12em;
 }
 .component-grid .tv-card-title {

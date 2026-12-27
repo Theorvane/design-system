@@ -6,6 +6,7 @@ import { createRequire } from "node:module";
 import { mkdirSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { runLayerRegression } from "./layer-regression.mjs";
+import { verifyTabSelection } from "./tab-regression.mjs";
 
 const require = createRequire(import.meta.url);
 const root = process.cwd();
@@ -53,6 +54,7 @@ await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const port = server.address().port;
 const browser = await chromium.launch();
 const results = [];
+const tabResults = [];
 try {
   await runLayerRegression({
     browser,
@@ -110,6 +112,29 @@ try {
             .borderRadius,
           shadow: css(".tv-card").boxShadow,
           sheen: css("#primary-action").backgroundImage,
+          primaryShadow: css("#primary-action").boxShadow,
+          staticShadows: Object.fromEntries(
+            [
+              ".tv-button",
+              ".tv-input",
+              ".tv-kbd",
+              ".tv-checkbox",
+              ".tv-switch",
+              ".tv-switch-thumb",
+              ".tv-slider-thumb",
+              ".tv-tabs-list",
+              ".tv-alert",
+              ".tv-empty",
+              ".tv-badge",
+            ].map((selector) => [selector, css(selector).boxShadow]),
+          ),
+          foreground: css(".tv-card").color,
+          activeTabColor: css('.tv-tabs-trigger[data-state="active"]').color,
+          muted: css(".tv-description").color,
+          alertBody: css(".tv-alert").color,
+          primaryCount: document.querySelectorAll("main .tv-button--primary")
+            .length,
+          decorativeStripe: !!document.querySelector(".palette-strip"),
         };
       });
       assert.deepEqual(
@@ -123,8 +148,20 @@ try {
         ],
         ["12px", "12px", "18px", "6px", "12px", "9px"],
       );
-      assert.notEqual(craft.shadow, "none");
-      assert.notEqual(craft.sheen, "none");
+      assert.equal(craft.shadow, "none");
+      assert.equal(craft.sheen, "none");
+      assert.equal(craft.primaryShadow, "none");
+      assert(
+        Object.values(craft.staticShadows).every((shadow) => shadow === "none"),
+      );
+      assert.equal(craft.activeTabColor, craft.foreground);
+      assert.equal(craft.alertBody, craft.muted);
+      assert.equal(
+        craft.primaryCount,
+        1,
+        "One clear primary action in the base gallery",
+      );
+      assert.equal(craft.decorativeStripe, false);
       assert.equal(
         await page
           .locator(".tv-spinner")
@@ -140,6 +177,10 @@ try {
           .evaluate((element) => getComputedStyle(element).animationName),
         "none",
       );
+      tabResults.push(
+        ...(await verifyTabSelection({ page, theme, width, output })),
+      );
+      await primary.focus();
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.screenshot({
         path: join(output, `${theme}-${width}.png`),
@@ -206,7 +247,7 @@ try {
               };
             });
           assert.equal(glass.radius, "14px");
-          assert.equal(glass.blur, "blur(14px)");
+          assert.equal(glass.blur, "blur(3px)");
           assert.match(glass.background, /0\.98/);
         }
         if (name === "dialog") {
@@ -220,7 +261,7 @@ try {
             await page
               .locator(".tv-overlay")
               .evaluate((element) => getComputedStyle(element).backdropFilter),
-            "blur(14px)",
+            "blur(3px)",
           );
         }
         if (name === "toast") {
@@ -340,6 +381,10 @@ try {
   writeFileSync(
     join(output, "verification.json"),
     JSON.stringify(results, null, 2) + "\n",
+  );
+  writeFileSync(
+    join(output, "tabs-verification.json"),
+    JSON.stringify(tabResults, null, 2) + "\n",
   );
   console.log(
     `PASS Chromium: four light/dark desktop/mobile views, 28 portal states, focus, reduced motion, axe, zero overflow/errors; ${readdirSync(output).filter((path) => path.endsWith(".png")).length} screenshots in ${output}`,
