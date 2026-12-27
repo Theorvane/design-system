@@ -194,7 +194,7 @@ Existing token-only imports keep working. Package version **2.2.0** includes the
 
 Shared Signal Magenta / Pink and Obsidian tokens for Graphstead, IAMRouter, and OpenScene. Version **2.0.0** switches from v1 Signal Orange to the Theorvane-matched Signal Magenta/Pink palette (`#FF4D94` / `#EA1C6F` / `#C8135B`) and separates brand marks from accessible interface text.
 
-The canonical JSON follows the [DTCG Format and Color Modules 2025.10](https://www.designtokens.org/tr/2025.10/format/) published by the W3C Design Tokens Community Group. Colors use sRGB objects; product mappings and package metadata live in `$extensions`. The package version is 2.0.0; the format specification is 2025.10, a Community Group report rather than a W3C Recommendation.
+The canonical JSON follows the [DTCG Format and Color Modules 2025.10](https://www.designtokens.org/tr/2025.10/format/) published by the W3C Design Tokens Community Group. Colors use sRGB objects; product mappings and package metadata live in `$extensions`. The canonical token metadata version is 2.0.0; the format specification is 2025.10, a Community Group report rather than a W3C Recommendation.
 
 ## Palette and accessibility
 
