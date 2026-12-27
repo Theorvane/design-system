@@ -1,6 +1,6 @@
-# Theorvane React components · 2.2.0
+# Theorvane React components · 2.3.0
 
-Drop-in React + TypeScript components built on [Radix UI Primitives](https://www.radix-ui.com/primitives), styled with the unchanged Signal Magenta/Pink v2 tokens. The 2.2.0 release refines component presentation with modern rounded geometry, ambient depth, high-opacity glass, and tactile motion, without renaming or changing any component API, canonical token, palette value, or token metadata version.
+Drop-in React + TypeScript components built on [Radix UI Primitives](https://www.radix-ui.com/primitives), styled with the unchanged Signal Magenta/Pink v2 tokens. The 2.3.0 release refines component presentation with Orca-inspired calm, flat neutral surfaces and restrained accent color while retaining rounded geometry, without renaming or changing any component API, canonical token, palette value, or token metadata version.
 
 ## Install and entry points
 
@@ -11,7 +11,7 @@ npm ci
 npm run build
 npm pack
 # In the consuming application:
-npm install /path/to/theorvane-design-system-2.2.0.tgz
+npm install /path/to/theorvane-design-system-2.3.0.tgz
 ```
 
 Peer dependencies: **React and React DOM `^18.2.0 || ^19.0.0`**. Both React 18 and 19 are tested with strict TypeScript and server rendering. Use the same React version for both peers. Components ship as strict ESM JavaScript and `.d.ts` declarations; there is no CommonJS entry. Radix, CVA, clsx, and tailwind-merge are declared runtime dependencies. No fonts or icon package is required.
@@ -75,15 +75,17 @@ The compiled component entry and component modules retain `"use client"`; the pa
 
 ## Themes and Tailwind v4
 
-### v2.2 modern round presentation
+### v2.3 calm flat presentation
 
-The additive component layer uses `--tv-ui-radius-*`: checkbox 6px, small controls 8px, medium controls 12px, large controls/floating surfaces 14px, inner menu items/active tabs 9px, cards/alerts/empty states 18px, dialogs/toasts 22px, sheets 24px on exposed corners, and pill controls 9999px. The original `--tv-radius-*` tokens are unchanged; existing components and all 127 runtime exports remain compatible.
+The rounded component radius scale from v2.2 is unchanged: checkbox 6px, small controls 8px, medium controls 12px, large controls/floating surfaces 14px, inner menu items/active tabs 9px, cards/alerts/empty states 18px, dialogs/toasts 22px, sheets 24px on exposed corners, and pill controls 9999px. Original v2 token files and all 127 runtime exports remain compatible.
 
-`--tv-ui-shadow-*` combines soft ambient elevation with a token-derived 6% top highlight. Primary buttons retain their exact base accent color under an 8% vertical sheen and subtle magenta shadow. Focused fields retain the accessible two-pixel magenta outline and add a soft halo. A shared 150ms `cubic-bezier(0.22, 1, 0.36, 1)` timing gives controls tactile transitions, including a 0.98 active button scale; reduced motion disables transitions, active transforms, and Skeleton shimmer.
+Static surfaces and controls have no drop shadows, inner highlights, sheen, or colored glow. Flat neutral surface steps and subtle hairlines provide structure; identifying control boundaries still meet 3:1. Only actual floating overlays use a small neutral shadow. Floating panels and Toast use 98% matte opacity with a subtle 3px blur and an opaque fallback; modal content remains opaque.
 
-Floating panels and Toast use 98% surface opacity with 14px backdrop blur where supported; the fallback is fully opaque. Scrims also blur, while modal content stays opaque. Forty-six additional derived-color checks cover worst-case black/white glass backdrops, both CTA sheen endpoints, and the softened control borders, retaining AA text and 3:1 identifying boundaries. Decorative hairlines remain separate from identifying borders. Component-only parameters live in `src/styles.css`, not the canonical v2 token files. The portal order (80/81/90/100/110) and Toast interaction rules are unchanged.
+Use Signal Magenta for a genuine primary CTA, keyboard focus, and active checked/selected fills. Tabs, menu highlights, open accordions, avatar defaults, and secondary action hovers are neutral. Sliders use a neutral light thumb with a crisp muted border. Alerts use neutral bodies and hairline frames with semantic color confined to their small titles. Badges default to monochrome; explicit brand/status variants use only a 30% soft-surface tint. Danger actions are neutral with red text and a quiet tint on hover. The gallery has one primary button and no decorative pink stripe or hero aura.
 
-The showcase uses these actual built components, including an optional composed Dialog close icon. Browser evidence records the computed radii, shadows, glass opacity/blur, CTA color, focus rings, enabled-motion active state, and reduced-motion overrides alongside the existing full portal regression suite.
+Shared 150ms easing and a restrained press state remain; reduced motion disables transitions, active transforms, and Skeleton pulse. The component-only depth variables default to `none`; radii, timings and surface parameters remain in `src/styles.css`, leaving canonical token contracts unchanged. The portal scale (80/81/90/100/110) and Toast pointer behavior are unchanged.
+
+Sixty-six derived contrast assertions cover matte panels over extreme backdrops, flat CTA fills, quiet badge tints, neutral callout bodies/titles, and softened control boundaries. Browser verification additionally checks no static shadows or CTA gradients, monochrome active tabs, neutral alert bodies, one primary CTA, preserved radii, actual matte surfaces, focus/motion, and the complete nested portal suite.
 
 Light is the default; an unoverridden system dark preference switches automatically. Set `data-theme="light"`, `data-theme="dark"`, or `.dark` on **`<html>`** for consistent document-body portals. Do not set contradictory theme selectors on the same element. All foregrounds, backgrounds, focus rings, and status surfaces consume CSS variables, including dark variants. Reduced-motion preference disables component animations and transitions.
 
@@ -186,7 +188,7 @@ The same Chromium run also checks 12 nested-portal configurations (both themes a
 - **IAMRouter:** start with provider forms, navigation, status badges, menus, and Playground actions. Keep upstream health meanings separate from brand color.
 - **OpenScene:** preserve the dark editing canvas, timeline controls, shortcuts, and existing release gates. **OpenScene 0.12.0 stays held**; adopting components does not authorize a release.
 
-Existing token-only imports keep working. Package version **2.2.0** includes the modern-round component presentation; canonical token metadata deliberately remains **2.0.0**. No product repository or live service is changed by this package. No npm publication is performed. The package remains MIT licensed.
+Existing token-only imports keep working. Package version **2.3.0** includes the calm-flat component presentation; canonical token metadata deliberately remains **2.0.0**. No product repository or live service is changed by this package. No npm publication is performed. The package remains MIT licensed.
 
 ---
 

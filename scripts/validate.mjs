@@ -143,7 +143,7 @@ for (const name of Object.keys({ ...base, ...semantics.light })) {
 assert.deepEqual(declarations(theme[1]), expectedBridge);
 const pkg = JSON.parse(read("package.json"));
 assert.equal(pkg.name, "@theorvane/design-system");
-assert.equal(pkg.version, "2.2.0");
+assert.equal(pkg.version, "2.3.0");
 assert.equal(pkg.license, "MIT");
 assert.equal(pkg.peerDependencies.react, "^18.2.0 || ^19.0.0");
 assert.equal(pkg.peerDependencies["react-dom"], "^18.2.0 || ^19.0.0");
@@ -271,7 +271,7 @@ const composite = (foreground, background, alpha) =>
     .join("")
     .toUpperCase();
 const glassAlpha = percent("--tv-ui-glass-opacity");
-const sheenAlpha = percent("--tv-ui-sheen-opacity");
+const badgeTint = percent("--tv-ui-badge-tint");
 const controlAlpha = percent("--tv-ui-control-strength");
 let derived = 0;
 for (const [mode, values] of Object.entries(tokens.semantic)) {
@@ -296,16 +296,38 @@ for (const [mode, values] of Object.entries(tokens.semantic)) {
     }
   }
   for (const fill of ["accent", "accentHover"]) {
-    for (const [overlay, alpha] of [
-      [hex(tokens.brand.obsidian["50"]), sheenAlpha],
-      [hex(tokens.brand.obsidian["950"]), 0.05],
-    ]) {
-      assert(
-        ratio(get("accentFg"), composite(overlay, get(fill), alpha)) >= 4.5,
-        `${mode} ${fill}: sheen text below AA`,
-      );
-      derived++;
-    }
+    assert(
+      ratio(get("accentFg"), get(fill)) >= 4.5,
+      `${mode} flat CTA below AA`,
+    );
+    derived++;
+  }
+  // Quiet badge tints retain semantic text; callout bodies are neutral.
+  const tones = [
+    ["accentSoftFg", "accentSoft"],
+    ["success", "successSoft"],
+    ["warning", "warningSoft"],
+    ["danger", "dangerSoft"],
+    ["info", "infoSoft"],
+  ];
+  for (const [foreground, soft] of tones) {
+    assert(
+      ratio(get(foreground), composite(get(soft), get("surface"), badgeTint)) >=
+        4.5,
+      `${mode} quiet badge below AA`,
+    );
+    derived++;
+  }
+  for (const foreground of [
+    "fgMuted",
+    "fg",
+    ...tones.map(([foreground]) => foreground),
+  ]) {
+    assert(
+      ratio(get(foreground), get("surface")) >= 4.5,
+      `${mode} neutral callout text below AA`,
+    );
+    derived++;
   }
   const boundary = composite(get("fgMuted"), get("surface"), controlAlpha);
   for (const surface of ["bg", "surface", "surfaceElevated"]) {
@@ -317,5 +339,5 @@ for (const [mode, values] of Object.entries(tokens.semantic)) {
   }
 }
 console.log(
-  `PASS ${derived} derived glass/sheen text and control-boundary contrast assertions`,
+  `PASS ${derived} derived matte/flat-CTA/badge/callout/control contrast assertions`,
 );

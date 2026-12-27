@@ -110,6 +110,29 @@ try {
             .borderRadius,
           shadow: css(".tv-card").boxShadow,
           sheen: css("#primary-action").backgroundImage,
+          primaryShadow: css("#primary-action").boxShadow,
+          staticShadows: Object.fromEntries(
+            [
+              ".tv-button",
+              ".tv-input",
+              ".tv-kbd",
+              ".tv-checkbox",
+              ".tv-switch",
+              ".tv-switch-thumb",
+              ".tv-slider-thumb",
+              ".tv-tabs-list",
+              ".tv-alert",
+              ".tv-empty",
+              ".tv-badge",
+            ].map((selector) => [selector, css(selector).boxShadow]),
+          ),
+          foreground: css(".tv-card").color,
+          activeTabColor: css('.tv-tabs-trigger[data-state="active"]').color,
+          muted: css(".tv-description").color,
+          alertBody: css(".tv-alert").color,
+          primaryCount: document.querySelectorAll("main .tv-button--primary")
+            .length,
+          decorativeStripe: !!document.querySelector(".palette-strip"),
         };
       });
       assert.deepEqual(
@@ -123,8 +146,20 @@ try {
         ],
         ["12px", "12px", "18px", "6px", "12px", "9px"],
       );
-      assert.notEqual(craft.shadow, "none");
-      assert.notEqual(craft.sheen, "none");
+      assert.equal(craft.shadow, "none");
+      assert.equal(craft.sheen, "none");
+      assert.equal(craft.primaryShadow, "none");
+      assert(
+        Object.values(craft.staticShadows).every((shadow) => shadow === "none"),
+      );
+      assert.equal(craft.activeTabColor, craft.foreground);
+      assert.equal(craft.alertBody, craft.muted);
+      assert.equal(
+        craft.primaryCount,
+        1,
+        "One clear primary action in the base gallery",
+      );
+      assert.equal(craft.decorativeStripe, false);
       assert.equal(
         await page
           .locator(".tv-spinner")
@@ -206,7 +241,7 @@ try {
               };
             });
           assert.equal(glass.radius, "14px");
-          assert.equal(glass.blur, "blur(14px)");
+          assert.equal(glass.blur, "blur(3px)");
           assert.match(glass.background, /0\.98/);
         }
         if (name === "dialog") {
@@ -220,7 +255,7 @@ try {
             await page
               .locator(".tv-overlay")
               .evaluate((element) => getComputedStyle(element).backdropFilter),
-            "blur(14px)",
+            "blur(3px)",
           );
         }
         if (name === "toast") {
