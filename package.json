@@ -1,6 +1,6 @@
 {
   "name": "@theorvane/design-system",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Theorvane Signal Magenta/Pink tokens and accessible Radix React components",
   "license": "MIT",
   "type": "module",

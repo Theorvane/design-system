@@ -143,7 +143,7 @@ for (const name of Object.keys({ ...base, ...semantics.light })) {
 assert.deepEqual(declarations(theme[1]), expectedBridge);
 const pkg = JSON.parse(read("package.json"));
 assert.equal(pkg.name, "@theorvane/design-system");
-assert.equal(pkg.version, "2.1.0");
+assert.equal(pkg.version, "2.2.0");
 assert.equal(pkg.license, "MIT");
 assert.equal(pkg.peerDependencies.react, "^18.2.0 || ^19.0.0");
 assert.equal(pkg.peerDependencies["react-dom"], "^18.2.0 || ^19.0.0");
@@ -244,4 +244,78 @@ assert(
 );
 console.log(
   "PASS 18 non-text ring/control contrast assertions and token-only component colors",
+);
+
+// Validate the rendered-color bounds of the additive component craft layer.
+// A translucent surface is checked against both luminance extrema; every
+// channel of any intervening backdrop lies between these bounds.
+const componentCSS = read("src/styles.css");
+const percent = (name) => {
+  const match = componentCSS.match(new RegExp(`${name}:\\s*([0-9.]+)%;`));
+  assert(match, `Missing style parameter ${name}`);
+  const alpha = Number(match[1]) / 100;
+  assert(alpha >= 0 && alpha <= 1);
+  return alpha;
+};
+const composite = (foreground, background, alpha) =>
+  "#" +
+  [1, 3, 5]
+    .map((i) =>
+      Math.round(
+        parseInt(foreground.slice(i, i + 2), 16) * alpha +
+          parseInt(background.slice(i, i + 2), 16) * (1 - alpha),
+      )
+        .toString(16)
+        .padStart(2, "0"),
+    )
+    .join("")
+    .toUpperCase();
+const glassAlpha = percent("--tv-ui-glass-opacity");
+const sheenAlpha = percent("--tv-ui-sheen-opacity");
+const controlAlpha = percent("--tv-ui-control-strength");
+let derived = 0;
+for (const [mode, values] of Object.entries(tokens.semantic)) {
+  const get = (key) => hex(values[key]);
+  for (const backdrop of ["#000000", "#FFFFFF"]) {
+    const glass = composite(get("surface"), backdrop, glassAlpha);
+    for (const foreground of [
+      "fg",
+      "fgMuted",
+      "accent",
+      "accentHover",
+      "success",
+      "warning",
+      "danger",
+      "info",
+    ]) {
+      assert(
+        ratio(get(foreground), glass) >= 4.5,
+        `${mode} ${foreground}: glass text below AA on ${backdrop}`,
+      );
+      derived++;
+    }
+  }
+  for (const fill of ["accent", "accentHover"]) {
+    for (const [overlay, alpha] of [
+      [hex(tokens.brand.obsidian["50"]), sheenAlpha],
+      [hex(tokens.brand.obsidian["950"]), 0.05],
+    ]) {
+      assert(
+        ratio(get("accentFg"), composite(overlay, get(fill), alpha)) >= 4.5,
+        `${mode} ${fill}: sheen text below AA`,
+      );
+      derived++;
+    }
+  }
+  const boundary = composite(get("fgMuted"), get("surface"), controlAlpha);
+  for (const surface of ["bg", "surface", "surfaceElevated"]) {
+    assert(
+      ratio(boundary, get(surface)) >= 3,
+      `${mode}: refined control boundary below 3:1`,
+    );
+    derived++;
+  }
+}
+console.log(
+  `PASS ${derived} derived glass/sheen text and control-boundary contrast assertions`,
 );

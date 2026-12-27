@@ -103,6 +103,7 @@ import { readFileSync, existsSync } from 'node:fs';
 const html = renderToString(React.createElement(UI.Field, { label: 'Name' }, React.createElement(UI.Input)));
 assert.match(html, /<label/); assert.match(html, /<input/);
 assert.equal(tokens.semantic.dark.accent.$value.hex, '#FF4D94');
+assert.equal(Object.keys(UI).length, 127);
 for (const name of ['Button','IconButton','Badge','Avatar','Separator','Kbd','Card','Skeleton','Spinner','Input','Textarea','Label','Checkbox','RadioGroup','Switch','Select','Slider','Field','Dialog','AlertDialog','Popover','Tooltip','DropdownMenu','ContextMenu','Collapsible','Accordion','Sheet','Drawer','Tabs','ScrollArea','Breadcrumb','Alert','Callout','EmptyState','Toast','Progress']) assert(UI[name], name);
 for (const path of ['styles.css','tokens.css','tailwind.css']) assert(existsSync(new URL(import.meta.resolve('@theorvane/design-system/' + path))));
 assert.match(readFileSync(new URL(import.meta.resolve('@theorvane/design-system/styles.css')), 'utf8'), /@import "..\\/tokens\\/tokens.css"/);

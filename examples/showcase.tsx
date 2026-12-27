@@ -36,11 +36,11 @@ function App() {
             </UI.Button>
           </header>
           <section className="intro" id="top">
-            <UI.Badge variant="brand">COMPONENT LIBRARY · 2.1.0</UI.Badge>
+            <UI.Badge variant="brand">COMPONENT LIBRARY · 2.2.0</UI.Badge>
             <h1>
-              One family.
+              Soft edges.
               <br />
-              Every interaction.
+              Sharp thinking.
             </h1>
             <p className="intro-copy">
               Accessible foundations for thoughtful products. Built with Radix,
@@ -199,9 +199,20 @@ function App() {
                       <UI.Button variant="outline">Open dialog</UI.Button>
                     </UI.DialogTrigger>
                     <UI.DialogContent>
-                      <UI.DialogTitle>
-                        A space for your next idea
-                      </UI.DialogTitle>
+                      <div className="tv-dialog-header">
+                        <UI.DialogTitle>
+                          A space for your next idea
+                        </UI.DialogTitle>
+                        <UI.DialogClose asChild>
+                          <UI.IconButton
+                            variant="ghost"
+                            size="sm"
+                            aria-label="Close dialog"
+                          >
+                            ×
+                          </UI.IconButton>
+                        </UI.DialogClose>
+                      </div>
                       <UI.DialogDescription>
                         Create a workspace and bring your team together.
                       </UI.DialogDescription>
