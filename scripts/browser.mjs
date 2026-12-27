@@ -7,6 +7,7 @@ import { mkdirSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { runLayerRegression } from "./layer-regression.mjs";
 import { verifyTabSelection } from "./tab-regression.mjs";
+import { runThemeBrowser } from "./theme-browser.mjs";
 
 const require = createRequire(import.meta.url);
 const root = process.cwd();
@@ -56,6 +57,7 @@ const browser = await chromium.launch();
 const results = [];
 const tabResults = [];
 try {
+  await runThemeBrowser({ browser, url: `http://127.0.0.1:${port}`, output });
   await runLayerRegression({
     browser,
     url: `http://127.0.0.1:${port}`,

@@ -1,4 +1,5 @@
 @import "../tokens/tokens.css";
+@import "../themes/theorvane.css";
 
 /* Document-level portal scale. Keep floating descendants above their modal;
    Radix's portals may be siblings of the modal rather than DOM descendants.
@@ -14,8 +15,7 @@
 /* Additive component craft tokens. Canonical v2 token contracts stay unchanged.
    Resolve derived colors in each theme scope, including body-portal roots. */
 :root,
-[data-theme="light"],
-[data-theme="dark"],
+[data-theme],
 .dark {
   --tv-ui-radius-checkbox: 6px;
   --tv-ui-radius-sm: 8px;

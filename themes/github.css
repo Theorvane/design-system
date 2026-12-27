@@ -1,0 +1,113 @@
+/* GitHub: accessible palette adaptation; opt-in, scoped, no geometry changes. */
+@import "../tokens/tokens.css";
+
+[data-theme="github"][data-theme="github"][data-theme="github"][data-theme="github"] {
+  --tv-bg: #F6F8FA;
+  --tv-surface: #FFFFFF;
+  --tv-surface-elevated: #EAEEF2;
+  --tv-border: #E1E3E5;
+  --tv-border-strong: #CDD0D4;
+  --tv-fg: #1F2328;
+  --tv-fg-muted: #4F5862;
+  --tv-accent: #0964CF;
+  --tv-accent-hover: #085CBE;
+  --tv-accent-fg: #FFFFFF;
+  --tv-accent-mark: #0969DA;
+  --tv-accent-soft: #E6F0FB;
+  --tv-accent-soft-fg: #0964CF;
+  --tv-accent-soft-border: #C2DAF6;
+  --tv-ring: #0964CF;
+  --tv-success: #187734;
+  --tv-warning: #8C5E00;
+  --tv-danger: #C7222D;
+  --tv-info: #0964CF;
+  --tv-success-soft: #F1F7F3;
+  --tv-warning-soft: #F9F6F0;
+  --tv-danger-soft: #FCF2F3;
+  --tv-info-soft: #F0F6FD;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme="github"][data-theme="github"][data-theme="github"][data-theme="github"]:not([data-theme-mode="light"]):not([data-theme-mode="dark"]):not(.dark) {
+  --tv-bg: #0D1117;
+  --tv-surface: #161B22;
+  --tv-surface-elevated: #21262D;
+  --tv-border: #32383F;
+  --tv-border-strong: #454B53;
+  --tv-fg: #F0F6FC;
+  --tv-fg-muted: #B1BAC4;
+  --tv-accent: #58A6FF;
+  --tv-accent-hover: #65ADFF;
+  --tv-accent-fg: #111114;
+  --tv-accent-mark: #58A6FF;
+  --tv-accent-soft: #1D2938;
+  --tv-accent-soft-fg: #58A6FF;
+  --tv-accent-soft-border: #273E59;
+  --tv-ring: #58A6FF;
+  --tv-success: #3FB950;
+  --tv-warning: #D29922;
+  --tv-danger: #F85D56;
+  --tv-info: #58A6FF;
+  --tv-success-soft: #182425;
+  --tv-warning-soft: #212322;
+  --tv-danger-soft: #241E24;
+  --tv-info-soft: #1A232F;
+  color-scheme: dark;
+  }
+}
+
+[data-theme="github"][data-theme="github"][data-theme="github"][data-theme="github"][data-theme-mode="light"] {
+  --tv-bg: #F6F8FA;
+  --tv-surface: #FFFFFF;
+  --tv-surface-elevated: #EAEEF2;
+  --tv-border: #E1E3E5;
+  --tv-border-strong: #CDD0D4;
+  --tv-fg: #1F2328;
+  --tv-fg-muted: #4F5862;
+  --tv-accent: #0964CF;
+  --tv-accent-hover: #085CBE;
+  --tv-accent-fg: #FFFFFF;
+  --tv-accent-mark: #0969DA;
+  --tv-accent-soft: #E6F0FB;
+  --tv-accent-soft-fg: #0964CF;
+  --tv-accent-soft-border: #C2DAF6;
+  --tv-ring: #0964CF;
+  --tv-success: #187734;
+  --tv-warning: #8C5E00;
+  --tv-danger: #C7222D;
+  --tv-info: #0964CF;
+  --tv-success-soft: #F1F7F3;
+  --tv-warning-soft: #F9F6F0;
+  --tv-danger-soft: #FCF2F3;
+  --tv-info-soft: #F0F6FD;
+  color-scheme: light;
+}
+
+[data-theme="github"][data-theme="github"][data-theme="github"][data-theme="github"][data-theme-mode="dark"],
+[data-theme="github"][data-theme="github"][data-theme="github"][data-theme="github"].dark {
+  --tv-bg: #0D1117;
+  --tv-surface: #161B22;
+  --tv-surface-elevated: #21262D;
+  --tv-border: #32383F;
+  --tv-border-strong: #454B53;
+  --tv-fg: #F0F6FC;
+  --tv-fg-muted: #B1BAC4;
+  --tv-accent: #58A6FF;
+  --tv-accent-hover: #65ADFF;
+  --tv-accent-fg: #111114;
+  --tv-accent-mark: #58A6FF;
+  --tv-accent-soft: #1D2938;
+  --tv-accent-soft-fg: #58A6FF;
+  --tv-accent-soft-border: #273E59;
+  --tv-ring: #58A6FF;
+  --tv-success: #3FB950;
+  --tv-warning: #D29922;
+  --tv-danger: #F85D56;
+  --tv-info: #58A6FF;
+  --tv-success-soft: #182425;
+  --tv-warning-soft: #212322;
+  --tv-danger-soft: #241E24;
+  --tv-info-soft: #1A232F;
+  color-scheme: dark;
+}

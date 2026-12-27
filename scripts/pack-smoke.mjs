@@ -40,10 +40,33 @@ try {
     assert(paths.includes(file), `Missing package file: ${file}`);
   assert(
     paths.every((path) =>
-      /^(dist\/|tokens\/|README\.md$|LICENSE$|package\.json$)/.test(path),
+      /^(dist\/|tokens\/|themes\/|README\.md$|LICENSE$|package\.json$)/.test(
+        path,
+      ),
     ),
     "Unexpected package contents",
   );
+  for (const file of [
+    "dist/themes.js",
+    "dist/themes.d.ts",
+    "dist/theme-catalog.js",
+    "dist/theme-catalog.d.ts",
+    "themes/themes.json",
+    "themes/palettes.json",
+    "themes/NOTICE.md",
+    ...[
+      "theorvane",
+      "catppuccin",
+      "tokyo-night",
+      "nord",
+      "github",
+      "gruvbox",
+      "solarized",
+      "all",
+    ].map((id) => "themes/" + id + ".css"),
+  ])
+    assert(paths.includes(file), file);
+  assert.equal(paths.length, 32);
   assert.match(readFileSync("dist/index.js", "utf8"), /^"use client";/);
   const tarball = JSON.parse(
     npm(["pack", "--json", "--pack-destination", directory]),
@@ -72,6 +95,10 @@ try {
 import { Button, Field, Input, Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription, Checkbox, Select, SelectTrigger, SelectValue, SelectContent, SelectItem, Sheet, SheetContent, Progress, type ButtonProps } from '@theorvane/design-system';
 import { cn } from '@theorvane/design-system/utils';
 import { Badge } from '@theorvane/design-system/components';
+import { THEMES, applyTheme, type ThemeId, type ThemeMode } from '@theorvane/design-system/themes';
+import '@theorvane/design-system/themes/github.css';
+import '@theorvane/design-system/themes/all.css';
+const id: ThemeId = 'tokyo-night'; const mode: ThemeMode = 'dark'; applyTheme(null,id,mode); THEMES[0].swatches[mode];
 const props: ButtonProps = { variant: 'primary', size: 'sm', loading: true };
 export const App = () => <><Button {...props} ref={React.createRef<HTMLButtonElement>()}>Save</Button><Button asChild><a href="/">Home</a></Button><Badge variant="success">Ready</Badge><Field label="Name"><Input /></Field><Checkbox aria-label="Accept" /><Dialog><DialogTrigger>Open</DialogTrigger><DialogContent><DialogTitle>Edit</DialogTitle><DialogDescription>Details</DialogDescription></DialogContent></Dialog><Select><SelectTrigger aria-label="Region"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="us">US</SelectItem></SelectContent></Select><Sheet><SheetContent side="left" /></Sheet><Progress value={25} aria-label="Upload" /></>;
 cn('px-2', 'px-4');
@@ -103,10 +130,143 @@ import { readFileSync, existsSync } from 'node:fs';
 const html = renderToString(React.createElement(UI.Field, { label: 'Name' }, React.createElement(UI.Input)));
 assert.match(html, /<label/); assert.match(html, /<input/);
 assert.equal(tokens.semantic.dark.accent.$value.hex, '#FF4D94');
-assert.equal(Object.keys(UI).length, 127);
+assert.equal(Object.keys(UI).length, 129);
+for (const name of [
+  "Accordion",
+  "AccordionContent",
+  "AccordionItem",
+  "AccordionTrigger",
+  "Alert",
+  "AlertDialog",
+  "AlertDialogAction",
+  "AlertDialogCancel",
+  "AlertDialogContent",
+  "AlertDialogDescription",
+  "AlertDialogTitle",
+  "AlertDialogTrigger",
+  "Avatar",
+  "AvatarFallback",
+  "AvatarImage",
+  "Badge",
+  "Breadcrumb",
+  "BreadcrumbItem",
+  "BreadcrumbLink",
+  "BreadcrumbList",
+  "BreadcrumbPage",
+  "BreadcrumbSeparator",
+  "Button",
+  "Callout",
+  "Card",
+  "CardContent",
+  "CardDescription",
+  "CardFooter",
+  "CardHeader",
+  "CardTitle",
+  "Checkbox",
+  "Collapsible",
+  "CollapsibleContent",
+  "CollapsibleTrigger",
+  "ContextMenu",
+  "ContextMenuCheckboxItem",
+  "ContextMenuContent",
+  "ContextMenuGroup",
+  "ContextMenuItem",
+  "ContextMenuLabel",
+  "ContextMenuRadioGroup",
+  "ContextMenuRadioItem",
+  "ContextMenuSeparator",
+  "ContextMenuSub",
+  "ContextMenuSubContent",
+  "ContextMenuSubTrigger",
+  "ContextMenuTrigger",
+  "Dialog",
+  "DialogClose",
+  "DialogContent",
+  "DialogDescription",
+  "DialogTitle",
+  "DialogTrigger",
+  "Drawer",
+  "DrawerClose",
+  "DrawerContent",
+  "DrawerDescription",
+  "DrawerTitle",
+  "DrawerTrigger",
+  "DropdownMenu",
+  "DropdownMenuCheckboxItem",
+  "DropdownMenuContent",
+  "DropdownMenuGroup",
+  "DropdownMenuItem",
+  "DropdownMenuLabel",
+  "DropdownMenuRadioGroup",
+  "DropdownMenuRadioItem",
+  "DropdownMenuSeparator",
+  "DropdownMenuSub",
+  "DropdownMenuSubContent",
+  "DropdownMenuSubTrigger",
+  "DropdownMenuTrigger",
+  "EmptyState",
+  "Field",
+  "IconButton",
+  "Input",
+  "Kbd",
+  "Label",
+  "Popover",
+  "PopoverAnchor",
+  "PopoverClose",
+  "PopoverContent",
+  "PopoverTrigger",
+  "Progress",
+  "RadioGroup",
+  "RadioGroupItem",
+  "ScrollArea",
+  "Select",
+  "SelectContent",
+  "SelectGroup",
+  "SelectItem",
+  "SelectLabel",
+  "SelectSeparator",
+  "SelectTrigger",
+  "SelectValue",
+  "Separator",
+  "Sheet",
+  "SheetClose",
+  "SheetContent",
+  "SheetDescription",
+  "SheetTitle",
+  "SheetTrigger",
+  "Skeleton",
+  "Slider",
+  "Slot",
+  "Spinner",
+  "Switch",
+  "Tabs",
+  "TabsContent",
+  "TabsList",
+  "TabsTrigger",
+  "Textarea",
+  "Toast",
+  "ToastAction",
+  "ToastClose",
+  "ToastDescription",
+  "ToastProvider",
+  "ToastTitle",
+  "ToastViewport",
+  "Tooltip",
+  "TooltipContent",
+  "TooltipProvider",
+  "TooltipTrigger",
+  "badgeVariants",
+  "buttonVariants",
+  "cn",
+  "cva"
+]) assert(name in UI, name);
+assert.equal(UI.THEMES.length, 7);
+assert.equal(UI.applyTheme(null, 'github', 'dark'), false);
+assert.equal(typeof document, 'undefined');
 for (const name of ['Button','IconButton','Badge','Avatar','Separator','Kbd','Card','Skeleton','Spinner','Input','Textarea','Label','Checkbox','RadioGroup','Switch','Select','Slider','Field','Dialog','AlertDialog','Popover','Tooltip','DropdownMenu','ContextMenu','Collapsible','Accordion','Sheet','Drawer','Tabs','ScrollArea','Breadcrumb','Alert','Callout','EmptyState','Toast','Progress']) assert(UI[name], name);
-for (const path of ['styles.css','tokens.css','tailwind.css']) assert(existsSync(new URL(import.meta.resolve('@theorvane/design-system/' + path))));
+for (const path of ['styles.css','tokens.css','tailwind.css','themes/all.css', ...UI.THEMES.map(theme => 'themes/' + theme.id + '.css')]) assert(existsSync(new URL(import.meta.resolve('@theorvane/design-system/' + path))));
 assert.match(readFileSync(new URL(import.meta.resolve('@theorvane/design-system/styles.css')), 'utf8'), /@import "..\\/tokens\\/tokens.css"/);
+assert.equal((await import('@theorvane/design-system/themes')).THEMES, UI.THEMES);
 console.log('PASS clean consumer React ' + React.version + ': ESM exports, SSR, CSS entry points, JSON');
 `,
   );

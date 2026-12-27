@@ -1,17 +1,133 @@
-# Theorvane React components · 2.3.0
+# Theorvane React components · 2.4.0
 
-Drop-in React + TypeScript components built on [Radix UI Primitives](https://www.radix-ui.com/primitives), styled with the unchanged Signal Magenta/Pink v2 tokens. The 2.3.0 release refines component presentation with Orca-inspired calm, flat neutral surfaces and restrained accent color while retaining rounded geometry, without renaming or changing any component API, canonical token, palette value, or token metadata version.
+Drop-in React + TypeScript components built on [Radix UI Primitives](https://www.radix-ui.com/primitives), styled with the unchanged Signal Magenta/Pink v2 tokens. Version 2.4.0 adds opt-in theme presets and GitHub Packages release preparation while preserving the approved v2.3.0 calm-flat default, component APIs and canonical v2 tokens.
+
+## v2.4 themes and package delivery
+
+The approved **Theorvane v2.3 calm-flat** presentation remains the default. Six familiar palette families are optional adapters; each has light/dark modes and keeps neutral chrome, rounded geometry, persistent selected-tab indicators, and restrained emphasis. See [palette sources and adaptation notes](themes/NOTICE.md). These are independent AA-tuned adaptations, not official theme ports or endorsements.
+
+| ID | Light / dark | Optional CSS entry |
+| --- | --- | --- |
+| `theorvane` | Signal Magenta / Obsidian reference | Included by `styles.css`; `/themes/theorvane.css` for token-only named modes |
+| `catppuccin` | Latte / Mocha | `/themes/catppuccin.css` |
+| `tokyo-night` | Day / Night | `/themes/tokyo-night.css` |
+| `nord` | Snow Storm / Polar Night | `/themes/nord.css` |
+| `github` | Light / Dark | `/themes/github.css` |
+| `gruvbox` | Light / Dark | `/themes/gruvbox.css` |
+| `solarized` | Light / Dark | `/themes/solarized.css` |
+
+The full prefix is `@theorvane/design-system`. `/themes/all.css` imports the reference adapter plus all six presets. Default component CSS imports only canonical tokens and the Theorvane named-mode adapter; **no famous-preset CSS is included unless imported**. Metadata/helpers import no CSS and are available independently at `/themes`. All 127 existing runtime exports remain, with additive `THEMES` and `applyTheme` exports (129 total).
+
+### Switching themes in React / Next.js
+
+Import styles once at the application root (Next.js: `app/layout.tsx`). Choose individual presets for small bundles or `all.css` for a full picker:
+
+```css
+@import "@theorvane/design-system/styles.css";
+@import "@theorvane/design-system/themes/catppuccin.css";
+@import "@theorvane/design-system/themes/github.css";
+/* Alternatively: @import "@theorvane/design-system/themes/all.css"; */
+```
+
+```tsx
+'use client';
+import { useEffect, useState } from 'react';
+import { THEMES, applyTheme, type ThemeId, type ThemeMode } from '@theorvane/design-system/themes';
+
+export function ThemePicker({ mode = 'light' }: { mode?: ThemeMode }) {
+  const [id, setId] = useState<ThemeId>('theorvane');
+  // This full picker assumes all.css is imported. If importing only some CSS,
+  // filter THEMES to the loaded IDs before showing options.
+  useEffect(() => { applyTheme(document.documentElement, id, mode); }, [id, mode]);
+  return <label>Color theme <select value={id} onChange={event => setId(event.target.value as ThemeId)}>
+    {THEMES.map(theme => <option key={theme.id} value={theme.id}>{theme.label}</option>)}
+  </select></label>;
+}
+```
+
+`THEMES` exposes readonly `id`, `label`, `description`, `modes`, and light/dark `swatches`. `ThemeId` and `ThemeMode` are strict unions. `applyTheme(target, id, mode)` validates before mutation, sets `data-theme="<id>"` and `data-theme-mode="light|dark"`, and toggles only the target's `.dark` class, preserving unrelated classes. It returns `false` for a null/undefined target and has no module-level DOM access, so importing `/themes` during SSR is safe. Unknown runtime IDs/modes throw `RangeError`.
+
+Render the same attributes on `<html>` during SSR to avoid a theme flash; storage/cookie preference management belongs to the application. For example, `<html data-theme="github" data-theme-mode="dark">`. With no mode attribute, CSS follows system dark preference; `.dark` on the same scope selects dark and wins conflicting mode selectors. The helper keeps them consistent. Legacy `data-theme="light"`, `data-theme="dark"`, and `.dark` usage still works unchanged.
+
+Put the attributes on `<html>` for body portals. Nested scopes also work; supply their DOM element to portaled content's `container` prop when appropriate. Preset selectors intentionally match the specificity of legacy automatic-root CSS without editing it; inline custom properties or a matching scope selector can override them. No global preset colors leak into unrelated scopes. Components recompute derived control boundaries within each `[data-theme]` scope.
+
+All variants override the same **23 semantic variables**, inheriting the 31 unchanged palette/font/radius variables. Raw `--tv-pink-*`/`--tv-obsidian-*` brand scales remain Theorvane; use semantic `--tv-accent`, surfaces, foregrounds, and status roles to participate in preset switching. Normal text/status pairs meet 4.5:1; marks intended for graphics or large text meet 3:1, and are not body-text tokens. Identifying controls, focus, and persistent tab indicators meet 3:1. Decorative borders remain decorative.
+
+`npm run generate:themes` deterministically builds CSS, semantic JSON and typed metadata from `themes/palettes.json`. Build checks generated-file drift; validation checks all **14 variants** for effective semantic parity and **1,022 contrast assertions**, in addition to the existing default/component checks. Browser verification renders all 14 in both desktop/mobile configurations with real picker switching, scoped/automatic/explicit modes, AA checks and no overflow or console errors.
+
+### GitHub Packages installation
+
+Publishing is **prepared but has not been executed by this change**. After an approved release is published, install the pinned package through the organization registry:
+
+```ini
+# Consumer project .npmrc — contains an environment placeholder, not a token.
+@theorvane:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+```
+
+```sh
+# Set NODE_AUTH_TOKEN through your secret manager or private shell environment.
+npm install @theorvane/design-system@2.4.0
+```
+
+For local/external consumers, use a GitHub personal access token **classic** with `read:packages` and appropriate package access. Keep the actual token out of Git, lockfiles, Docker build arguments and logs. Vercel/external CI should provide `NODE_AUTH_TOKEN` as a private build secret, never a client/public environment variable. Restrict it to required environments and follow organization access/SSO policies.
+
+**GitHub Packages:** authenticated installation is required even for public packages (`read:packages`); see [GitHub registry documentation](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry).
+**Public npmjs.com:** public packages support anonymous installs; it is a possible later registry choice, while this package is configured for GitHub Packages.
+
+GitHub Actions consumer example (grant the consuming repository package Actions access where required by visibility/organization policy):
+
+```yaml
+permissions:
+  contents: read
+  packages: read
+steps:
+  - uses: actions/checkout@v4
+  - uses: actions/setup-node@v4
+    with:
+      node-version: 22
+      registry-url: https://npm.pkg.github.com
+      scope: '@theorvane'
+  - run: npm ci
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
+Docker BuildKit: keep the fully configured private npmrc **outside the build context**, exclude `.npmrc`/secret files in `.dockerignore`, and mount it only for install:
+
+```dockerfile
+# syntax=docker/dockerfile:1
+FROM node:22-alpine
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN --mount=type=secret,id=npmrc,target=/root/.npmrc,required=true npm ci
+COPY . .
+RUN npm run build
+```
+
+```sh
+docker build --secret id=npmrc,src=/private/path/npmrc -t example-app .
+```
+
+The mounted npmrc is not copied into an image layer. If it uses an environment placeholder, supply that environment through your build secret mechanism too; a private resolved npmrc is the simplest file-secret pattern. Never place a real token in the Dockerfile or pass it with `ARG`.
+
+### Release workflow (future execution)
+
+`publishConfig.registry` explicitly targets `https://npm.pkg.github.com`; lowercase scope/name and repository linkage are set in `package.json`. The publish workflow runs only for `v*.*.*` tags or manual dispatch, never PRs. Tags must exactly match the stable package version; manual runs must use protected `main` and default to **dry run**. Both require the checked-out commit to be included in main and rerun build, full validation, consumer pack checks and Chromium before publication. Only `contents: read` and `packages: write` are granted; registry auth uses the workflow's `GITHUB_TOKEN` at the publish step, with no external publishing secret.
+
+No tag, manual publish dispatch, or registry upload is created by this PR. On the first approved publication, confirm package visibility in GitHub: **new GitHub packages default to private**, and `access: public` expresses intent but does not replace GitHub's package visibility/access settings. Configure package access for consumer repositories as needed. See the official documentation linked above. The current setup has been syntax/guard/dry-run-condition validated; a live registry publication/authenticated download remains a release-time verification.
+
 
 ## Install and entry points
 
-This repository is not published to npm yet. Build a package from a reviewed checkout, then install the generated tarball in your product:
+Registry publication is prepared but not executed. For local validation before the first approved publication, build a reviewed checkout and install its tarball:
 
 ```sh
 npm ci
 npm run build
 npm pack
 # In the consuming application:
-npm install /path/to/theorvane-design-system-2.3.0.tgz
+npm install /path/to/theorvane-design-system-2.4.0.tgz
 ```
 
 Peer dependencies: **React and React DOM `^18.2.0 || ^19.0.0`**. Both React 18 and 19 are tested with strict TypeScript and server rendering. Use the same React version for both peers. Components ship as strict ESM JavaScript and `.d.ts` declarations; there is no CommonJS entry. Radix, CVA, clsx, and tailwind-merge are declared runtime dependencies. No fonts or icon package is required.
@@ -190,7 +306,7 @@ The same Chromium run also checks 12 nested-portal configurations (both themes a
 - **IAMRouter:** start with provider forms, navigation, status badges, menus, and Playground actions. Keep upstream health meanings separate from brand color.
 - **OpenScene:** preserve the dark editing canvas, timeline controls, shortcuts, and existing release gates. **OpenScene 0.12.0 stays held**; adopting components does not authorize a release.
 
-Existing token-only imports keep working. Package version **2.3.0** includes the calm-flat component presentation; canonical token metadata deliberately remains **2.0.0**. No product repository or live service is changed by this package. No npm publication is performed. The package remains MIT licensed.
+Existing token-only imports keep working. Package version **2.4.0** adds optional themes and release preparation to the calm-flat presentation; canonical token metadata deliberately remains **2.0.0**. No product repository or live service is changed by this package. No npm publication is performed. The package remains MIT licensed.
 
 ---
 
