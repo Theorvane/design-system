@@ -2,19 +2,24 @@ import * as React from "react";
 import { createRoot } from "react-dom/client";
 import * as UI from "@theorvane/design-system";
 import "@theorvane/design-system/styles.css";
+import "@theorvane/design-system/themes/all.css";
 import "./showcase.css";
 import { LayerFixture } from "./layers.js";
 
 function App() {
-  const [theme, setTheme] = React.useState(
+  const [theme, setTheme] = React.useState<UI.ThemeMode>(
     new URLSearchParams(location.search).get("theme") === "dark"
       ? "dark"
       : "light",
   );
+  const [preset, setPreset] = React.useState<UI.ThemeId>(() => {
+    const id = new URLSearchParams(location.search).get("preset");
+    return UI.THEMES.find((theme) => theme.id === id)?.id ?? "theorvane";
+  });
   const [toast, setToast] = React.useState(false);
   React.useLayoutEffect(() => {
-    document.documentElement.dataset.theme = theme;
-  }, [theme]);
+    UI.applyTheme(document.documentElement, preset, theme);
+  }, [theme, preset]);
   return (
     <UI.TooltipProvider delayDuration={0}>
       <UI.ToastProvider duration={60000}>
@@ -27,16 +32,35 @@ function App() {
               theorvane<span className="wordmark-divider">/</span>
               <span className="muted">design system</span>
             </a>
-            <UI.Button
-              size="sm"
-              variant="outline"
-              onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-            >
-              Switch to {theme === "light" ? "dark" : "light"}
-            </UI.Button>
+            <div className="theme-tools">
+              <label className="tv-sr-only" htmlFor="theme-picker">
+                Color theme
+              </label>
+              <select
+                id="theme-picker"
+                className="tv-input"
+                value={preset}
+                onChange={(event) =>
+                  setPreset(event.target.value as UI.ThemeId)
+                }
+              >
+                {UI.THEMES.map((theme) => (
+                  <option key={theme.id} value={theme.id}>
+                    {theme.label}
+                  </option>
+                ))}
+              </select>
+              <UI.Button
+                size="sm"
+                variant="outline"
+                onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+              >
+                Switch to {theme === "light" ? "dark" : "light"}
+              </UI.Button>
+            </div>
           </header>
           <section className="intro" id="top">
-            <UI.Badge variant="neutral">COMPONENT LIBRARY · 2.3.0</UI.Badge>
+            <UI.Badge variant="neutral">COMPONENT LIBRARY · 2.4.0</UI.Badge>
             <h1>
               Less noise.
               <br />
@@ -44,7 +68,7 @@ function App() {
             </h1>
             <p className="intro-copy">
               Accessible foundations for thoughtful products. Built with Radix,
-              expressed in Signal Magenta, ready for your next workspace.
+              Theorvane by default, with six optional familiar palettes.
             </p>
             <div className="row">
               <UI.Button id="primary-action" onClick={() => setToast(true)}>

@@ -248,3 +248,24 @@ textarea {
     align-items: start;
   }
 }
+
+.theme-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.theme-tools .tv-input {
+  width: 10rem;
+  min-height: 2.125rem;
+  padding-block: 0.375rem;
+  font-size: 0.8125rem;
+}
+@media (max-width: 640px) {
+  .masthead {
+    flex-wrap: wrap;
+  }
+  .theme-tools {
+    width: 100%;
+  }
+}

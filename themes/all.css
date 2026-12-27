@@ -1,0 +1,8 @@
+/* Optional complete theme bundle. The default component stylesheet imports only Theorvane. */
+@import "./theorvane.css";
+@import "./catppuccin.css";
+@import "./tokyo-night.css";
+@import "./nord.css";
+@import "./github.css";
+@import "./gruvbox.css";
+@import "./solarized.css";

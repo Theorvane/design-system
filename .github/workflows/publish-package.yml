@@ -1,0 +1,57 @@
+name: Publish package
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Validate and pack without publishing
+        required: true
+        type: boolean
+        default: true
+permissions:
+  contents: read
+  packages: write
+concurrency:
+  group: publish-package
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'Theorvane/design-system'
+    runs-on: ubuntu-latest
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: .cache/playwright
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://npm.pkg.github.com
+          scope: '@theorvane'
+      - name: Validate event and exact release version
+        run: node scripts/release-guard.mjs
+        env:
+          RELEASE_DRY_RUN: ${{ inputs.dry_run }}
+      - name: Require a reviewed main commit
+        run: git merge-base --is-ancestor HEAD origin/main
+      - run: npm ci
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run test:pack
+      - run: npx playwright install --with-deps chromium --only-shell
+      - run: npm run test:browser
+      - name: Dry run publication
+        if: github.event_name == 'workflow_dispatch' && inputs.dry_run
+        run: npm publish --dry-run
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish to GitHub Packages
+        if: github.event_name == 'push' || inputs.dry_run == false
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

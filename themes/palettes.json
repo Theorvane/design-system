@@ -1,0 +1,182 @@
+[
+  {
+    "id": "catppuccin",
+    "label": "Catppuccin",
+    "description": "Latte light / Mocha dark, contrast-tuned pastel accents.",
+    "source": "https://github.com/catppuccin/palette",
+    "light": [
+      "#EFF1F5",
+      "#FFFFFF",
+      "#E6E9EF",
+      "#4C4F69",
+      "#6C6F85",
+      "#8839EF",
+      "#40A02B",
+      "#DF8E1D",
+      "#D20F39",
+      "#1E66F5"
+    ],
+    "dark": [
+      "#11111B",
+      "#1E1E2E",
+      "#313244",
+      "#CDD6F4",
+      "#BAC2DE",
+      "#CBA6F7",
+      "#A6E3A1",
+      "#F9E2AF",
+      "#F38BA8",
+      "#89B4FA"
+    ]
+  },
+  {
+    "id": "tokyo-night",
+    "label": "Tokyo Night",
+    "description": "Day light / Night dark, calm indigo-blue accents.",
+    "source": "https://github.com/folke/tokyonight.nvim",
+    "light": [
+      "#E1E2E7",
+      "#E9E9ED",
+      "#D5D6DB",
+      "#343B58",
+      "#565F89",
+      "#2E7DE9",
+      "#387068",
+      "#8C6C3E",
+      "#F52A65",
+      "#2E7DE9"
+    ],
+    "dark": [
+      "#1A1B26",
+      "#1F2335",
+      "#292E42",
+      "#C0CAF5",
+      "#A9B1D6",
+      "#7AA2F7",
+      "#9ECE6A",
+      "#E0AF68",
+      "#F7768E",
+      "#7AA2F7"
+    ]
+  },
+  {
+    "id": "nord",
+    "label": "Nord",
+    "description": "Snow Storm light / Polar Night dark, restrained frost accents.",
+    "source": "https://www.nordtheme.com/docs/colors-and-palettes/",
+    "light": [
+      "#ECEFF4",
+      "#F5F7FA",
+      "#E5E9F0",
+      "#2E3440",
+      "#4C566A",
+      "#5E81AC",
+      "#597A4C",
+      "#8A662B",
+      "#9B4F5A",
+      "#456580"
+    ],
+    "dark": [
+      "#2E3440",
+      "#3B4252",
+      "#434C5E",
+      "#ECEFF4",
+      "#D8DEE9",
+      "#88C0D0",
+      "#A3BE8C",
+      "#EBCB8B",
+      "#BF616A",
+      "#81A1C1"
+    ]
+  },
+  {
+    "id": "github",
+    "label": "GitHub",
+    "description": "Light / Dark, neutral developer chrome with blue emphasis.",
+    "source": "https://github.com/primer/primitives",
+    "light": [
+      "#F6F8FA",
+      "#FFFFFF",
+      "#EAEEF2",
+      "#1F2328",
+      "#59636E",
+      "#0969DA",
+      "#1A7F37",
+      "#9A6700",
+      "#D1242F",
+      "#0969DA"
+    ],
+    "dark": [
+      "#0D1117",
+      "#161B22",
+      "#21262D",
+      "#F0F6FC",
+      "#B1BAC4",
+      "#58A6FF",
+      "#3FB950",
+      "#D29922",
+      "#F85149",
+      "#58A6FF"
+    ]
+  },
+  {
+    "id": "gruvbox",
+    "label": "Gruvbox",
+    "description": "Light / Dark, warm paper and charcoal with muted orange.",
+    "source": "https://github.com/morhetz/gruvbox",
+    "light": [
+      "#FBF1C7",
+      "#FFF8DE",
+      "#EBDBB2",
+      "#3C3836",
+      "#665C54",
+      "#AF3A03",
+      "#79740E",
+      "#B57614",
+      "#9D0006",
+      "#076678"
+    ],
+    "dark": [
+      "#282828",
+      "#32302F",
+      "#3C3836",
+      "#EBDBB2",
+      "#D5C4A1",
+      "#FE8019",
+      "#B8BB26",
+      "#FABD2F",
+      "#FB4934",
+      "#83A598"
+    ]
+  },
+  {
+    "id": "solarized",
+    "label": "Solarized",
+    "description": "Light / Dark, warm cream and deep teal with blue emphasis.",
+    "source": "https://github.com/altercation/solarized",
+    "light": [
+      "#FDF6E3",
+      "#FFFAED",
+      "#EEE8D5",
+      "#586E75",
+      "#657B83",
+      "#268BD2",
+      "#859900",
+      "#B58900",
+      "#DC322F",
+      "#268BD2"
+    ],
+    "dark": [
+      "#002B36",
+      "#073642",
+      "#123F49",
+      "#EEE8D5",
+      "#93A1A1",
+      "#268BD2",
+      "#859900",
+      "#B58900",
+      "#DC322F",
+      "#268BD2"
+    ]
+  }
+]

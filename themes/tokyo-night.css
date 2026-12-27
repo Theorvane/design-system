@@ -1,0 +1,113 @@
+/* Tokyo Night: accessible palette adaptation; opt-in, scoped, no geometry changes. */
+@import "../tokens/tokens.css";
+
+[data-theme="tokyo-night"][data-theme="tokyo-night"][data-theme="tokyo-night"][data-theme="tokyo-night"] {
+  --tv-bg: #E1E2E7;
+  --tv-surface: #E9E9ED;
+  --tv-surface-elevated: #D5D6DB;
+  --tv-border: #CFD0DB;
+  --tv-border-strong: #BDC0CF;
+  --tv-fg: #343B58;
+  --tv-fg-muted: #414767;
+  --tv-accent: #2058A3;
+  --tv-accent-hover: #1D5196;
+  --tv-accent-fg: #FFFFFF;
+  --tv-accent-mark: #2B74D9;
+  --tv-accent-soft: #D6DEED;
+  --tv-accent-soft-fg: #2058A3;
+  --tv-accent-soft-border: #BACEEC;
+  --tv-ring: #2058A3;
+  --tv-success: #31615A;
+  --tv-warning: #6D5430;
+  --tv-danger: #A91D46;
+  --tv-info: #2058A3;
+  --tv-success-soft: #DEE2E5;
+  --tv-warning-soft: #E3E1E3;
+  --tv-danger-soft: #EADEE5;
+  --tv-info-soft: #DEE3ED;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme="tokyo-night"][data-theme="tokyo-night"][data-theme="tokyo-night"][data-theme="tokyo-night"]:not([data-theme-mode="light"]):not([data-theme-mode="dark"]):not(.dark) {
+  --tv-bg: #1A1B26;
+  --tv-surface: #1F2335;
+  --tv-surface-elevated: #292E42;
+  --tv-border: #383D52;
+  --tv-border-strong: #484E65;
+  --tv-fg: #C0CAF5;
+  --tv-fg-muted: #A9B1D6;
+  --tv-accent: #7AA2F7;
+  --tv-accent-hover: #85A9F8;
+  --tv-accent-fg: #111114;
+  --tv-accent-mark: #7AA2F7;
+  --tv-accent-soft: #283048;
+  --tv-accent-soft-fg: #7AA2F7;
+  --tv-accent-soft-border: #364366;
+  --tv-ring: #7AA2F7;
+  --tv-success: #9ECE6A;
+  --tv-warning: #E0AF68;
+  --tv-danger: #F7768E;
+  --tv-info: #7AA2F7;
+  --tv-success-soft: #272D38;
+  --tv-warning-soft: #2B2B38;
+  --tv-danger-soft: #2C283A;
+  --tv-info-soft: #242B41;
+  color-scheme: dark;
+  }
+}
+
+[data-theme="tokyo-night"][data-theme="tokyo-night"][data-theme="tokyo-night"][data-theme="tokyo-night"][data-theme-mode="light"] {
+  --tv-bg: #E1E2E7;
+  --tv-surface: #E9E9ED;
+  --tv-surface-elevated: #D5D6DB;
+  --tv-border: #CFD0DB;
+  --tv-border-strong: #BDC0CF;
+  --tv-fg: #343B58;
+  --tv-fg-muted: #414767;
+  --tv-accent: #2058A3;
+  --tv-accent-hover: #1D5196;
+  --tv-accent-fg: #FFFFFF;
+  --tv-accent-mark: #2B74D9;
+  --tv-accent-soft: #D6DEED;
+  --tv-accent-soft-fg: #2058A3;
+  --tv-accent-soft-border: #BACEEC;
+  --tv-ring: #2058A3;
+  --tv-success: #31615A;
+  --tv-warning: #6D5430;
+  --tv-danger: #A91D46;
+  --tv-info: #2058A3;
+  --tv-success-soft: #DEE2E5;
+  --tv-warning-soft: #E3E1E3;
+  --tv-danger-soft: #EADEE5;
+  --tv-info-soft: #DEE3ED;
+  color-scheme: light;
+}
+
+[data-theme="tokyo-night"][data-theme="tokyo-night"][data-theme="tokyo-night"][data-theme="tokyo-night"][data-theme-mode="dark"],
+[data-theme="tokyo-night"][data-theme="tokyo-night"][data-theme="tokyo-night"][data-theme="tokyo-night"].dark {
+  --tv-bg: #1A1B26;
+  --tv-surface: #1F2335;
+  --tv-surface-elevated: #292E42;
+  --tv-border: #383D52;
+  --tv-border-strong: #484E65;
+  --tv-fg: #C0CAF5;
+  --tv-fg-muted: #A9B1D6;
+  --tv-accent: #7AA2F7;
+  --tv-accent-hover: #85A9F8;
+  --tv-accent-fg: #111114;
+  --tv-accent-mark: #7AA2F7;
+  --tv-accent-soft: #283048;
+  --tv-accent-soft-fg: #7AA2F7;
+  --tv-accent-soft-border: #364366;
+  --tv-ring: #7AA2F7;
+  --tv-success: #9ECE6A;
+  --tv-warning: #E0AF68;
+  --tv-danger: #F7768E;
+  --tv-info: #7AA2F7;
+  --tv-success-soft: #272D38;
+  --tv-warning-soft: #2B2B38;
+  --tv-danger-soft: #2C283A;
+  --tv-info-soft: #242B41;
+  color-scheme: dark;
+}
