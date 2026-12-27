@@ -1,16 +1,16 @@
-/* Theorvane Signal Orange v1.0.0. Light by default; explicit theme overrides system preference. */
+/* Theorvane Signal Magenta/Pink v2.0.0. Explicit themes override system preference. */
 :root {
-  --tv-orange-50: #FFF3F0;
-  --tv-orange-100: #FFE4DC;
-  --tv-orange-200: #FFC9BA;
-  --tv-orange-300: #FFA18A;
-  --tv-orange-400: #FF8066;
-  --tv-orange-500: #FF6A4D;
-  --tv-orange-600: #F24E32;
-  --tv-orange-700: #C6381F;
-  --tv-orange-800: #B2301A;
-  --tv-orange-900: #7A2011;
-  --tv-orange-950: #2A1916;
+  --tv-pink-50: #FFF0F6;
+  --tv-pink-100: #FFDCEB;
+  --tv-pink-200: #FFB8D5;
+  --tv-pink-300: #FF8AB8;
+  --tv-pink-400: #FF6EA8;
+  --tv-pink-500: #FF4D94;
+  --tv-pink-600: #EA1C6F;
+  --tv-pink-700: #C8135B;
+  --tv-pink-800: #B00F50;
+  --tv-pink-900: #7A0A37;
+  --tv-pink-950: #2A121D;
   --tv-obsidian-50: #FAFAFA;
   --tv-obsidian-100: #F4F4F6;
   --tv-obsidian-200: #E4E5E9;
@@ -38,18 +38,22 @@
   --tv-border-strong: #CFD1D8;
   --tv-fg: #141416;
   --tv-fg-muted: #5A5C66;
-  --tv-accent: #C6381F;
-  --tv-accent-hover: #B2301A;
+  --tv-accent: #C8135B;
+  --tv-accent-hover: #B00F50;
   --tv-accent-fg: #FFFFFF;
-  --tv-accent-mark: #F24E32;
-  --tv-accent-soft: #FFF1ED;
-  --tv-accent-soft-fg: #B2301A;
-  --tv-accent-soft-border: #FFC9BA;
-  --tv-ring: #F24E32;
-  --tv-success: #15803D;
-  --tv-warning: #B45309;
+  --tv-accent-mark: #EA1C6F;
+  --tv-accent-soft: #FFF0F6;
+  --tv-accent-soft-fg: #B00F50;
+  --tv-accent-soft-border: #FFB8D5;
+  --tv-ring: #EA1C6F;
+  --tv-success: #157038;
+  --tv-warning: #9A4A06;
   --tv-danger: #B91C1C;
   --tv-info: #1D4ED8;
+  --tv-success-soft: #EEFBF3;
+  --tv-warning-soft: #FEF6E7;
+  --tv-danger-soft: #FEF2F2;
+  --tv-info-soft: #EFF6FF;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -61,18 +65,22 @@
   --tv-border-strong: #383A44;
   --tv-fg: #F4F4F6;
   --tv-fg-muted: #9A9CA6;
-  --tv-accent: #FF6A4D;
-  --tv-accent-hover: #FF8066;
+  --tv-accent: #FF4D94;
+  --tv-accent-hover: #FF6EA8;
   --tv-accent-fg: #141416;
-  --tv-accent-mark: #FF6A4D;
-  --tv-accent-soft: #2A1916;
-  --tv-accent-soft-fg: #FF947E;
-  --tv-accent-soft-border: #5C2B22;
-  --tv-ring: #FF6A4D;
+  --tv-accent-mark: #FF4D94;
+  --tv-accent-soft: #2A121D;
+  --tv-accent-soft-fg: #FF8AB8;
+  --tv-accent-soft-border: #7A0A37;
+  --tv-ring: #FF4D94;
   --tv-success: #4ADE80;
   --tv-warning: #FBBF24;
   --tv-danger: #F87171;
   --tv-info: #60A5FA;
+  --tv-success-soft: #18181C;
+  --tv-warning-soft: #18181C;
+  --tv-danger-soft: #18181C;
+  --tv-info-soft: #18181C;
   }
 }
 
@@ -84,18 +92,22 @@
   --tv-border-strong: #CFD1D8;
   --tv-fg: #141416;
   --tv-fg-muted: #5A5C66;
-  --tv-accent: #C6381F;
-  --tv-accent-hover: #B2301A;
+  --tv-accent: #C8135B;
+  --tv-accent-hover: #B00F50;
   --tv-accent-fg: #FFFFFF;
-  --tv-accent-mark: #F24E32;
-  --tv-accent-soft: #FFF1ED;
-  --tv-accent-soft-fg: #B2301A;
-  --tv-accent-soft-border: #FFC9BA;
-  --tv-ring: #F24E32;
-  --tv-success: #15803D;
-  --tv-warning: #B45309;
+  --tv-accent-mark: #EA1C6F;
+  --tv-accent-soft: #FFF0F6;
+  --tv-accent-soft-fg: #B00F50;
+  --tv-accent-soft-border: #FFB8D5;
+  --tv-ring: #EA1C6F;
+  --tv-success: #157038;
+  --tv-warning: #9A4A06;
   --tv-danger: #B91C1C;
   --tv-info: #1D4ED8;
+  --tv-success-soft: #EEFBF3;
+  --tv-warning-soft: #FEF6E7;
+  --tv-danger-soft: #FEF2F2;
+  --tv-info-soft: #EFF6FF;
 }
 
 [data-theme="dark"],
@@ -107,16 +119,20 @@
   --tv-border-strong: #383A44;
   --tv-fg: #F4F4F6;
   --tv-fg-muted: #9A9CA6;
-  --tv-accent: #FF6A4D;
-  --tv-accent-hover: #FF8066;
+  --tv-accent: #FF4D94;
+  --tv-accent-hover: #FF6EA8;
   --tv-accent-fg: #141416;
-  --tv-accent-mark: #FF6A4D;
-  --tv-accent-soft: #2A1916;
-  --tv-accent-soft-fg: #FF947E;
-  --tv-accent-soft-border: #5C2B22;
-  --tv-ring: #FF6A4D;
+  --tv-accent-mark: #FF4D94;
+  --tv-accent-soft: #2A121D;
+  --tv-accent-soft-fg: #FF8AB8;
+  --tv-accent-soft-border: #7A0A37;
+  --tv-ring: #FF4D94;
   --tv-success: #4ADE80;
   --tv-warning: #FBBF24;
   --tv-danger: #F87171;
   --tv-info: #60A5FA;
+  --tv-success-soft: #18181C;
+  --tv-warning-soft: #18181C;
+  --tv-danger-soft: #18181C;
+  --tv-info-soft: #18181C;
 }

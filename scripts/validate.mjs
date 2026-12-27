@@ -44,7 +44,7 @@ const semantics = Object.fromEntries(Object.entries(tokens.semantic).map(([mode,
   [mode, Object.fromEntries(Object.entries(values).map(([key, token]) => [`--tv-${kebab(key)}`, hex(token)]))]));
 assert.deepEqual(Object.keys(semantics).sort(), ['dark', 'light']);
 assert.deepEqual(Object.keys(semantics.light).sort(), Object.keys(semantics.dark).sort());
-assert.equal(tokens.$extensions['org.theorvane.design-system'].version, '1.0.0');
+assert.equal(tokens.$extensions['org.theorvane.design-system'].version, '2.0.0');
 assert.deepEqual(Object.keys(tokens.$extensions['org.theorvane.design-system'].productMapping).sort(), ['Graphstead', 'IAMRouter', 'OpenScene']);
 
 const declarations = body => {
@@ -87,7 +87,7 @@ for (const name of Object.keys({ ...base, ...semantics.light })) {
 assert.deepEqual(declarations(theme[1]), expectedBridge);
 const pkg = JSON.parse(read('package.json'));
 assert.equal(pkg.name, '@theorvane/design-system');
-assert.equal(pkg.version, '1.0.0');
+assert.equal(pkg.version, '2.0.0');
 assert.equal(pkg.license, 'MIT');
 assert.equal(Object.keys(pkg.dependencies ?? {}).length, 0);
 assert.deepEqual(pkg.exports, {
@@ -120,8 +120,11 @@ for (const [mode, values] of Object.entries(tokens.semantic)) {
   }
   for (const fill of ['accent', 'accentHover']) check(`${mode} accentFg/${fill}`, get('accentFg'), get(fill));
   check(`${mode} accentSoftFg/accentSoft`, get('accentSoftFg'), get('accentSoft'));
+  for (const status of ['success', 'warning', 'danger', 'info']) {
+    check(`${mode} ${status}/${status}Soft`, get(status), get(`${status}Soft`));
+  }
 }
-for (const [foreground, background] of [['#C6381F', '#FFFFFF'], ['#B2301A', '#FFF1ED'], ['#141416', '#FF6A4D'], ['#FF947E', '#2A1916']]) {
+for (const [foreground, background] of [['#C8135B', '#FFFFFF'], ['#B00F50', '#FFF0F6'], ['#141416', '#FF4D94'], ['#FF8AB8', '#2A121D'], ['#157038', '#EEFBF3'], ['#9A4A06', '#FEF6E7'], ['#B91C1C', '#FEF2F2'], ['#1D4ED8', '#EFF6FF']]) {
   check('Required reference pair', foreground, background);
 }
 console.log(`PASS all ${assertions} WCAG 2.1 AA text contrast assertions`);
