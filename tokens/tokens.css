@@ -1,0 +1,122 @@
+/* Theorvane Signal Orange v1.0.0. Light by default; explicit theme overrides system preference. */
+:root {
+  --tv-orange-50: #FFF3F0;
+  --tv-orange-100: #FFE4DC;
+  --tv-orange-200: #FFC9BA;
+  --tv-orange-300: #FFA18A;
+  --tv-orange-400: #FF8066;
+  --tv-orange-500: #FF6A4D;
+  --tv-orange-600: #F24E32;
+  --tv-orange-700: #C6381F;
+  --tv-orange-800: #B2301A;
+  --tv-orange-900: #7A2011;
+  --tv-orange-950: #2A1916;
+  --tv-obsidian-50: #FAFAFA;
+  --tv-obsidian-100: #F4F4F6;
+  --tv-obsidian-200: #E4E5E9;
+  --tv-obsidian-300: #CFD1D8;
+  --tv-obsidian-400: #9A9CA6;
+  --tv-obsidian-500: #6F727E;
+  --tv-obsidian-600: #5A5C66;
+  --tv-obsidian-700: #383A44;
+  --tv-obsidian-800: #2B2D35;
+  --tv-obsidian-850: #25262B;
+  --tv-obsidian-900: #18181C;
+  --tv-obsidian-925: #141416;
+  --tv-obsidian-950: #111114;
+  --tv-font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --tv-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --tv-radius-sm: 6px;
+  --tv-radius-md: 10px;
+  --tv-radius-lg: 14px;
+  --tv-radius-tile: 22%;
+  --tv-radius-pill: 9999px;
+  --tv-bg: #FAFAFA;
+  --tv-surface: #FFFFFF;
+  --tv-surface-elevated: #F4F4F6;
+  --tv-border: #E4E5E9;
+  --tv-border-strong: #CFD1D8;
+  --tv-fg: #141416;
+  --tv-fg-muted: #5A5C66;
+  --tv-accent: #C6381F;
+  --tv-accent-hover: #B2301A;
+  --tv-accent-fg: #FFFFFF;
+  --tv-accent-mark: #F24E32;
+  --tv-accent-soft: #FFF1ED;
+  --tv-accent-soft-fg: #B2301A;
+  --tv-accent-soft-border: #FFC9BA;
+  --tv-ring: #F24E32;
+  --tv-success: #15803D;
+  --tv-warning: #B45309;
+  --tv-danger: #B91C1C;
+  --tv-info: #1D4ED8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]):not(.dark) {
+  --tv-bg: #111114;
+  --tv-surface: #18181C;
+  --tv-surface-elevated: #1E1F25;
+  --tv-border: #2B2D35;
+  --tv-border-strong: #383A44;
+  --tv-fg: #F4F4F6;
+  --tv-fg-muted: #9A9CA6;
+  --tv-accent: #FF6A4D;
+  --tv-accent-hover: #FF8066;
+  --tv-accent-fg: #141416;
+  --tv-accent-mark: #FF6A4D;
+  --tv-accent-soft: #2A1916;
+  --tv-accent-soft-fg: #FF947E;
+  --tv-accent-soft-border: #5C2B22;
+  --tv-ring: #FF6A4D;
+  --tv-success: #4ADE80;
+  --tv-warning: #FBBF24;
+  --tv-danger: #F87171;
+  --tv-info: #60A5FA;
+  }
+}
+
+[data-theme="light"] {
+  --tv-bg: #FAFAFA;
+  --tv-surface: #FFFFFF;
+  --tv-surface-elevated: #F4F4F6;
+  --tv-border: #E4E5E9;
+  --tv-border-strong: #CFD1D8;
+  --tv-fg: #141416;
+  --tv-fg-muted: #5A5C66;
+  --tv-accent: #C6381F;
+  --tv-accent-hover: #B2301A;
+  --tv-accent-fg: #FFFFFF;
+  --tv-accent-mark: #F24E32;
+  --tv-accent-soft: #FFF1ED;
+  --tv-accent-soft-fg: #B2301A;
+  --tv-accent-soft-border: #FFC9BA;
+  --tv-ring: #F24E32;
+  --tv-success: #15803D;
+  --tv-warning: #B45309;
+  --tv-danger: #B91C1C;
+  --tv-info: #1D4ED8;
+}
+
+[data-theme="dark"],
+.dark {
+  --tv-bg: #111114;
+  --tv-surface: #18181C;
+  --tv-surface-elevated: #1E1F25;
+  --tv-border: #2B2D35;
+  --tv-border-strong: #383A44;
+  --tv-fg: #F4F4F6;
+  --tv-fg-muted: #9A9CA6;
+  --tv-accent: #FF6A4D;
+  --tv-accent-hover: #FF8066;
+  --tv-accent-fg: #141416;
+  --tv-accent-mark: #FF6A4D;
+  --tv-accent-soft: #2A1916;
+  --tv-accent-soft-fg: #FF947E;
+  --tv-accent-soft-border: #5C2B22;
+  --tv-ring: #FF6A4D;
+  --tv-success: #4ADE80;
+  --tv-warning: #FBBF24;
+  --tv-danger: #F87171;
+  --tv-info: #60A5FA;
+}

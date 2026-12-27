@@ -1,0 +1,27 @@
+{
+  "name": "@theorvane/design-system",
+  "version": "1.0.0",
+  "description": "Theorvane Signal Orange family design tokens",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Theorvane/design-system.git"
+  },
+  "files": [
+    "tokens",
+    "LICENSE",
+    "README.md"
+  ],
+  "exports": {
+    "./tokens.json": "./tokens/tokens.json",
+    "./tokens.css": "./tokens/tokens.css",
+    "./tailwind.css": "./tokens/tailwind.css"
+  },
+  "scripts": {
+    "test": "node scripts/validate.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
