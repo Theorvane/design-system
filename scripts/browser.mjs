@@ -5,6 +5,7 @@ import { createServer } from "node:http";
 import { createRequire } from "node:module";
 import { mkdirSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { resolve, join } from "node:path";
+import { runLayerRegression } from "./layer-regression.mjs";
 
 const require = createRequire(import.meta.url);
 const root = process.cwd();
@@ -53,6 +54,11 @@ const port = server.address().port;
 const browser = await chromium.launch();
 const results = [];
 try {
+  await runLayerRegression({
+    browser,
+    url: `http://127.0.0.1:${port}`,
+    output,
+  });
   for (const theme of ["light", "dark"]) {
     for (const width of [1440, 390]) {
       const page = await browser.newPage({
@@ -92,12 +98,20 @@ try {
       assert.equal(outline.width, "2px");
       assert.equal(outline.offset, "3px");
       assert.equal(
-        await page.locator('.tv-spinner').evaluate(
-          (element) => getComputedStyle(element, '::before').animationName,
-        ),
+        await page
+          .locator(".tv-spinner")
+          .evaluate(
+            (element) => getComputedStyle(element, "::before").animationName,
+          ),
         "none",
       );
-      assert.equal(await page.locator('.tv-skeleton').first().evaluate(element => getComputedStyle(element).animationName), 'none');
+      assert.equal(
+        await page
+          .locator(".tv-skeleton")
+          .first()
+          .evaluate((element) => getComputedStyle(element).animationName),
+        "none",
+      );
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.screenshot({
         path: join(output, `${theme}-${width}.png`),
@@ -115,7 +129,10 @@ try {
       const axe = await page.evaluate(async () =>
         (
           await window.axe.run(document, {
-            runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21aa"] },
+            runOnly: {
+              type: "tag",
+              values: ["wcag2a", "wcag2aa", "wcag21aa"],
+            },
           })
         ).violations.map((v) => ({
           id: v.id,
@@ -133,7 +150,9 @@ try {
         ["sheet", "Open sheet →", "dialog"],
       ]) {
         if (name === "tooltip") {
-          await page.getByRole("button", { name: trigger, exact: true }).hover();
+          await page
+            .getByRole("button", { name: trigger, exact: true })
+            .hover();
           await page
             .getByRole("button", { name: trigger, exact: true })
             .focus();
@@ -149,7 +168,8 @@ try {
         await content.waitFor();
         assert(
           await content.evaluate(
-            (element) => !!element.closest("body") && !element.closest("main"),
+            (element) =>
+              !!element.closest("body") && !element.closest("main"),
           ),
           `${name} must portal outside main`,
         );
@@ -169,7 +189,9 @@ try {
             .click();
         else await page.keyboard.press("Escape");
         if (name === "tooltip")
-          await page.getByRole("button", { name: trigger, exact: true }).blur();
+          await page
+            .getByRole("button", { name: trigger, exact: true })
+            .blur();
         await content.waitFor({ state: "hidden" });
         await page.mouse.move(0, 0);
         await page.evaluate(() => new Promise(requestAnimationFrame));

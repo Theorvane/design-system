@@ -1,5 +1,16 @@
 @import "../tokens/tokens.css";
 
+/* Document-level portal scale. Keep floating descendants above their modal;
+   Radix's portals may be siblings of the modal rather than DOM descendants.
+   Override this scale as a group when integrating with an application's layers. */
+:root {
+  --tv-layer-modal-overlay: 80;
+  --tv-layer-modal-content: 81;
+  --tv-layer-floating: 90;
+  --tv-layer-tooltip: 100;
+  --tv-layer-toast: 110;
+}
+
 /* Colors come exclusively from the unchanged v2 palette. Low-contrast border
    tokens are decorative; controls use fg-muted as an identifying boundary. */
 :where([class^="tv-"], [class*=" tv-"]) {
@@ -409,7 +420,7 @@
   color: var(--tv-fg-muted);
 }
 .tv-floating {
-  z-index: 60;
+  z-index: var(--tv-layer-floating);
   max-width: min(24rem, calc(100vw - 2rem));
   max-height: min(32rem, var(--radix-popper-available-height, 80dvh));
   overflow: auto;
@@ -427,6 +438,7 @@
   width: 20rem;
 }
 .tv-tooltip {
+  z-index: var(--tv-layer-tooltip);
   font-size: 0.75rem;
   padding: 0.5rem 0.75rem;
   color: var(--tv-fg);
@@ -465,14 +477,14 @@
 .tv-overlay {
   position: fixed;
   inset: 0;
-  z-index: 80;
+  z-index: var(--tv-layer-modal-overlay);
   background: color-mix(in srgb, var(--tv-obsidian-950) 65%, transparent);
   animation: tv-enter 140ms ease-out;
 }
 .tv-dialog,
 .tv-sheet {
   position: fixed;
-  z-index: 81;
+  z-index: var(--tv-layer-modal-content);
   background: var(--tv-surface);
   color: var(--tv-fg);
   border: 1px solid var(--tv-border-strong);
@@ -626,7 +638,7 @@
 }
 .tv-toast-viewport {
   position: fixed;
-  z-index: 100;
+  z-index: var(--tv-layer-toast);
   right: 0;
   bottom: 0;
   display: flex;

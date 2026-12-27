@@ -79,6 +79,8 @@ Light is the default; an unoverridden system dark preference switches automatica
 
 For a scoped theme, pass a themed DOM element to the `container` prop of portaled `*Content` components. Dialog/Sheet content includes its own Portal and Overlay; Select content includes Portal, Viewport, and scroll buttons. Popover, Tooltip, DropdownMenu, and ContextMenu content include their Portal. Do not wrap them in an additional Radix Portal.
 
+The component stylesheet defines a document-level portal scale: `--tv-layer-modal-overlay` (80), `--tv-layer-modal-content` (81), `--tv-layer-floating` (90; Select, Popover, DropdownMenu, ContextMenu and submenus), `--tv-layer-tooltip` (100), and `--tv-layer-toast` (110). This keeps body-portaled floating controls above Dialog, AlertDialog, and Sheet surfaces. Override the scale as a group when integrating with application layers, preserving this order. These component layer variables do not change the canonical v2 token files.
+
 ```css
 @import "tailwindcss";
 @import "@theorvane/design-system/tailwind.css";
@@ -165,6 +167,8 @@ The 70 existing text-contrast assertions are unchanged. Eighteen additional asse
 `npm test` builds ESM/declarations, checks token parity and 70 text + 18 non-text contrasts, then runs Vitest/Testing Library interaction and axe structural tests. `npm run test:pack` creates a tarball, verifies only intended files ship, installs it into an isolated consumer, and checks strict TypeScript + ESM/SSR/CSS/JSON with both React 18 and 19. `npm run test:browser` builds the **real packaged components** into a standalone preview, runs Chromium at 1440px and 390px in both themes, and checks computed colors, keyboard focus rings, reduced motion, axe WCAG rules, portal placement, overflow, and console errors.
 
 The browser test saves `artifacts/preview/preview.html`, screenshots, and `verification.json`. Override output with `THEORVANE_PREVIEW_DIR`. The HTML is self-contained and interactive; open it directly to inspect the library. CI uploads this preview as the `component-preview` artifact. Browser tests require Playwright Chromium; on Linux install with `npx playwright install --with-deps chromium --only-shell`. These checks cover the showcase and documented compositions, not every downstream application state or arbitrary token combination.
+
+The same Chromium run also checks 12 nested-portal configurations (both themes and viewport sizes, inside Dialog/AlertDialog/Sheet). Each checks six floating surfaces with `elementFromPoint`, verifies layer order and default body portals, and uses real pointer actions to select Beta and activate Popover, DropdownMenu, ContextMenu, and Toast actions; Tooltip is checked as a non-interactive surface. Evidence is saved in `layer-verification.json` and `layers-*.png`. Open `preview.html?layers=1&theme=dark&modal=dialog` (or `alert` / `sheet`) to inspect the regression composition interactively.
 
 ## Product migration
 

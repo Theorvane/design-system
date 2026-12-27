@@ -599,8 +599,17 @@ export const ToastProvider = To.Provider;
 export const Toast = React.forwardRef<
   React.ComponentRef<typeof To.Root>,
   React.ComponentPropsWithoutRef<typeof To.Root>
->(function Toast({ className, ...props }, ref) {
-  return <To.Root {...props} ref={ref} className={cn("tv-toast", className)} />;
+>(function Toast({ className, style, ...props }, ref) {
+  // A sibling modal may disable body pointer events. Keep the visible toast
+  // interactive, without enabling the otherwise empty notification viewport.
+  return (
+    <To.Root
+      {...props}
+      ref={ref}
+      style={{ pointerEvents: "auto", ...style }}
+      className={cn("tv-toast", className)}
+    />
+  );
 });
 
 export const ToastTitle = React.forwardRef<
