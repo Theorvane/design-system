@@ -1,7 +1,7 @@
 {
   "name": "@theorvane/design-system",
-  "version": "1.0.0",
-  "description": "Theorvane Signal Orange family design tokens",
+  "version": "2.0.0",
+  "description": "Theorvane Signal Magenta/Pink family design tokens",
   "license": "MIT",
   "type": "module",
   "repository": {
