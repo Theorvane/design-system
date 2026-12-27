@@ -341,3 +341,32 @@ for (const [mode, values] of Object.entries(tokens.semantic)) {
 console.log(
   `PASS ${derived} derived matte/flat-CTA/badge/callout/control contrast assertions`,
 );
+
+let tabAssertions = 0;
+for (const [mode, values] of Object.entries(tokens.semantic)) {
+  const get = (key) => hex(values[key]);
+  const border = composite(get("fgMuted"), get("surface"), controlAlpha);
+  for (const surface of ["surface", "surfaceElevated"]) {
+    assert(
+      ratio(get("fg"), get(surface)) >= 3,
+      `${mode}: persistent tab indicator below 3:1`,
+    );
+    assert(
+      ratio(border, get(surface)) >= 3,
+      `${mode}: persistent tab border below 3:1`,
+    );
+    tabAssertions += 2;
+  }
+  assert(
+    ratio(get("fg"), get("surface")) >= 4.5,
+    `${mode}: selected tab text below AA`,
+  );
+  assert(
+    ratio(get("fgMuted"), get("surfaceElevated")) >= 4.5,
+    `${mode}: inactive tab text below AA`,
+  );
+  tabAssertions += 2;
+}
+console.log(
+  `PASS ${tabAssertions} persistent neutral-tab indicator/border/text contrast assertions`,
+);

@@ -6,6 +6,7 @@ import { createRequire } from "node:module";
 import { mkdirSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { runLayerRegression } from "./layer-regression.mjs";
+import { verifyTabSelection } from "./tab-regression.mjs";
 
 const require = createRequire(import.meta.url);
 const root = process.cwd();
@@ -53,6 +54,7 @@ await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const port = server.address().port;
 const browser = await chromium.launch();
 const results = [];
+const tabResults = [];
 try {
   await runLayerRegression({
     browser,
@@ -175,6 +177,10 @@ try {
           .evaluate((element) => getComputedStyle(element).animationName),
         "none",
       );
+      tabResults.push(
+        ...(await verifyTabSelection({ page, theme, width, output })),
+      );
+      await primary.focus();
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.screenshot({
         path: join(output, `${theme}-${width}.png`),
@@ -375,6 +381,10 @@ try {
   writeFileSync(
     join(output, "verification.json"),
     JSON.stringify(results, null, 2) + "\n",
+  );
+  writeFileSync(
+    join(output, "tabs-verification.json"),
+    JSON.stringify(tabResults, null, 2) + "\n",
   );
   console.log(
     `PASS Chromium: four light/dark desktop/mobile views, 28 portal states, focus, reduced motion, axe, zero overflow/errors; ${readdirSync(output).filter((path) => path.endsWith(".png")).length} screenshots in ${output}`,
