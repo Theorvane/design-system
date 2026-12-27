@@ -2,6 +2,16 @@
 
 Drop-in React + TypeScript components built on [Radix UI Primitives](https://www.radix-ui.com/primitives), styled with the unchanged Signal Magenta/Pink v2 tokens. Version 2.4.0 adds opt-in theme presets and GitHub Packages release preparation while preserving the approved v2.3.0 calm-flat default, component APIs and canonical v2 tokens.
 
+## Component preview
+
+The real v2.4.0 Radix showcase: calm neutral surfaces, rounded controls, and Signal Magenta reserved for emphasis. These are library screenshots, not claims of downstream product adoption.
+
+| Light | Dark |
+| --- | --- |
+| ![Theorvane light desktop component showcase with rounded neutral cards and restrained magenta emphasis](docs/images/theorvane-light-1440.png) | ![Theorvane dark desktop component showcase with Obsidian surfaces and restrained magenta emphasis](docs/images/theorvane-dark-1440.png) |
+
+Explore the [full visual gallery](docs/themes.md) for mobile layouts and all six optional themes in light and dark, including screenshot provenance and regeneration steps.
+
 ## v2.4 themes and package delivery
 
 The approved **Theorvane v2.3 calm-flat** presentation remains the default. Six familiar palette families are optional adapters; each has light/dark modes and keeps neutral chrome, rounded geometry, persistent selected-tab indicators, and restrained emphasis. See [palette sources and adaptation notes](themes/NOTICE.md). These are independent AA-tuned adaptations, not official theme ports or endorsements.
