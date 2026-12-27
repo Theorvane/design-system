@@ -93,8 +93,8 @@ textarea {
 .palette-strip {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  height: 10px;
-  border-radius: 4px;
+  height: 8px;
+  border-radius: var(--tv-ui-radius-pill);
   overflow: hidden;
 }
 .section-heading {
@@ -123,7 +123,7 @@ textarea {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
-  gap: 24px;
+  gap: 28px;
 }
 .stack {
   display: grid;
@@ -145,7 +145,7 @@ textarea {
 .context-zone {
   padding: 26px 16px;
   border: 1px dashed var(--tv-fg-muted);
-  border-radius: var(--tv-radius-sm);
+  border-radius: var(--tv-ui-radius-md);
   color: var(--tv-fg-muted);
   text-align: center;
   font-size: 13px;
@@ -166,6 +166,68 @@ textarea {
   gap: 16px;
   color: var(--tv-fg-muted);
   font-size: 12px;
+}
+.intro {
+  position: relative;
+  padding-block: 76px 64px;
+}
+.intro::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(50vw, 500px);
+  height: 400px;
+  top: 0;
+  left: 160px;
+  background: radial-gradient(
+    ellipse,
+    color-mix(in srgb, var(--tv-accent) 5%, transparent),
+    transparent 68%
+  );
+  pointer-events: none;
+}
+.intro h1 {
+  letter-spacing: -0.06em;
+  font-weight: 600;
+}
+.intro > .tv-badge {
+  padding: 0.4375rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--tv-accent) 12%, transparent);
+}
+.section-heading {
+  padding-top: 56px;
+}
+.component-grid .tv-card-header {
+  padding: 30px 30px 24px;
+}
+.component-grid .tv-card-content {
+  padding: 0 30px 30px;
+}
+.component-grid .eyebrow {
+  color: var(--tv-accent);
+  letter-spacing: 0.12em;
+}
+.component-grid .tv-card-title {
+  font-size: 21px;
+  margin-bottom: 0.625rem;
+}
+.component-grid .tv-card-description {
+  line-height: 1.7;
+}
+.context-zone {
+  background: var(--tv-surface-elevated);
+  border-style: solid;
+  border-color: var(--tv-ui-control-border);
+}
+.brand-symbol {
+  border-radius: var(--tv-ui-radius-sm);
+  box-shadow: var(--tv-ui-shadow-sm);
+}
+.masthead {
+  border-bottom-color: var(--tv-ui-hairline);
+}
+.page-footer {
+  border-top-color: var(--tv-ui-hairline);
 }
 @media (max-width: 640px) {
   .showcase {

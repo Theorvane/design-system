@@ -1,6 +1,6 @@
-# Theorvane React components · 2.1.0
+# Theorvane React components · 2.2.0
 
-Drop-in React + TypeScript components built on [Radix UI Primitives](https://www.radix-ui.com/primitives), styled with the unchanged Signal Magenta/Pink v2 tokens. The 2.1.0 release adds components without renaming or changing any token, palette value, or token metadata version.
+Drop-in React + TypeScript components built on [Radix UI Primitives](https://www.radix-ui.com/primitives), styled with the unchanged Signal Magenta/Pink v2 tokens. The 2.2.0 release refines component presentation with modern rounded geometry, ambient depth, high-opacity glass, and tactile motion, without renaming or changing any component API, canonical token, palette value, or token metadata version.
 
 ## Install and entry points
 
@@ -11,7 +11,7 @@ npm ci
 npm run build
 npm pack
 # In the consuming application:
-npm install /path/to/theorvane-design-system-2.1.0.tgz
+npm install /path/to/theorvane-design-system-2.2.0.tgz
 ```
 
 Peer dependencies: **React and React DOM `^18.2.0 || ^19.0.0`**. Both React 18 and 19 are tested with strict TypeScript and server rendering. Use the same React version for both peers. Components ship as strict ESM JavaScript and `.d.ts` declarations; there is no CommonJS entry. Radix, CVA, clsx, and tailwind-merge are declared runtime dependencies. No fonts or icon package is required.
@@ -74,6 +74,16 @@ export function WorkspaceActions() {
 The compiled component entry and component modules retain `"use client"`; the package is not an RSC-only component library. No Next.js dependency is required, and the generic consumer SSR tests do not certify an entire Next.js application.
 
 ## Themes and Tailwind v4
+
+### v2.2 modern round presentation
+
+The additive component layer uses `--tv-ui-radius-*`: checkbox 6px, small controls 8px, medium controls 12px, large controls/floating surfaces 14px, inner menu items/active tabs 9px, cards/alerts/empty states 18px, dialogs/toasts 22px, sheets 24px on exposed corners, and pill controls 9999px. The original `--tv-radius-*` tokens are unchanged; existing components and all 127 runtime exports remain compatible.
+
+`--tv-ui-shadow-*` combines soft ambient elevation with a token-derived 6% top highlight. Primary buttons retain their exact base accent color under an 8% vertical sheen and subtle magenta shadow. Focused fields retain the accessible two-pixel magenta outline and add a soft halo. A shared 150ms `cubic-bezier(0.22, 1, 0.36, 1)` timing gives controls tactile transitions, including a 0.98 active button scale; reduced motion disables transitions, active transforms, and Skeleton shimmer.
+
+Floating panels and Toast use 98% surface opacity with 14px backdrop blur where supported; the fallback is fully opaque. Scrims also blur, while modal content stays opaque. Forty-six additional derived-color checks cover worst-case black/white glass backdrops, both CTA sheen endpoints, and the softened control borders, retaining AA text and 3:1 identifying boundaries. Decorative hairlines remain separate from identifying borders. Component-only parameters live in `src/styles.css`, not the canonical v2 token files. The portal order (80/81/90/100/110) and Toast interaction rules are unchanged.
+
+The showcase uses these actual built components, including an optional composed Dialog close icon. Browser evidence records the computed radii, shadows, glass opacity/blur, CTA color, focus rings, enabled-motion active state, and reduced-motion overrides alongside the existing full portal regression suite.
 
 Light is the default; an unoverridden system dark preference switches automatically. Set `data-theme="light"`, `data-theme="dark"`, or `.dark` on **`<html>`** for consistent document-body portals. Do not set contradictory theme selectors on the same element. All foregrounds, backgrounds, focus rings, and status surfaces consume CSS variables, including dark variants. Reduced-motion preference disables component animations and transitions.
 
@@ -176,7 +186,7 @@ The same Chromium run also checks 12 nested-portal configurations (both themes a
 - **IAMRouter:** start with provider forms, navigation, status badges, menus, and Playground actions. Keep upstream health meanings separate from brand color.
 - **OpenScene:** preserve the dark editing canvas, timeline controls, shortcuts, and existing release gates. **OpenScene 0.12.0 stays held**; adopting components does not authorize a release.
 
-Existing token-only imports keep working. Package version **2.1.0** describes the added component API; canonical token metadata deliberately remains **2.0.0**. No product repository or live service is changed by this package. No npm publication is performed. The package remains MIT licensed.
+Existing token-only imports keep working. Package version **2.2.0** includes the modern-round component presentation; canonical token metadata deliberately remains **2.0.0**. No product repository or live service is changed by this package. No npm publication is performed. The package remains MIT licensed.
 
 ---
 
@@ -184,7 +194,7 @@ Existing token-only imports keep working. Package version **2.1.0** describes th
 
 Shared Signal Magenta / Pink and Obsidian tokens for Graphstead, IAMRouter, and OpenScene. Version **2.0.0** switches from v1 Signal Orange to the Theorvane-matched Signal Magenta/Pink palette (`#FF4D94` / `#EA1C6F` / `#C8135B`) and separates brand marks from accessible interface text.
 
-The canonical JSON follows the [DTCG Format and Color Modules 2025.10](https://www.designtokens.org/tr/2025.10/format/) published by the W3C Design Tokens Community Group. Colors use sRGB objects; product mappings and package metadata live in `$extensions`. The package version is 2.0.0; the format specification is 2025.10, a Community Group report rather than a W3C Recommendation.
+The canonical JSON follows the [DTCG Format and Color Modules 2025.10](https://www.designtokens.org/tr/2025.10/format/) published by the W3C Design Tokens Community Group. Colors use sRGB objects; product mappings and package metadata live in `$extensions`. The canonical token metadata version is 2.0.0; the format specification is 2025.10, a Community Group report rather than a W3C Recommendation.
 
 ## Palette and accessibility
 

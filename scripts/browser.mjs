@@ -97,6 +97,34 @@ try {
       );
       assert.equal(outline.width, "2px");
       assert.equal(outline.offset, "3px");
+      const craft = await page.evaluate(() => {
+        const css = (selector) =>
+          getComputedStyle(document.querySelector(selector));
+        return {
+          buttonRadius: css("#primary-action").borderRadius,
+          inputRadius: css(".tv-input").borderRadius,
+          cardRadius: css(".tv-card").borderRadius,
+          checkboxRadius: css(".tv-checkbox").borderRadius,
+          menuTrackRadius: css(".tv-tabs-list").borderRadius,
+          activeTabRadius: css('.tv-tabs-trigger[data-state="active"]')
+            .borderRadius,
+          shadow: css(".tv-card").boxShadow,
+          sheen: css("#primary-action").backgroundImage,
+        };
+      });
+      assert.deepEqual(
+        [
+          craft.buttonRadius,
+          craft.inputRadius,
+          craft.cardRadius,
+          craft.checkboxRadius,
+          craft.menuTrackRadius,
+          craft.activeTabRadius,
+        ],
+        ["12px", "12px", "18px", "6px", "12px", "9px"],
+      );
+      assert.notEqual(craft.shadow, "none");
+      assert.notEqual(craft.sheen, "none");
       assert.equal(
         await page
           .locator(".tv-spinner")
@@ -166,10 +194,46 @@ try {
           ? page.getByRole(role)
           : page.getByText("Ready for your next idea", { exact: true });
         await content.waitFor();
+        if (["popover", "dropdown", "tooltip", "select"].includes(name)) {
+          const glass = await page
+            .locator(".tv-floating")
+            .evaluate((element) => {
+              const css = getComputedStyle(element);
+              return {
+                radius: css.borderRadius,
+                blur: css.backdropFilter,
+                background: css.backgroundColor,
+              };
+            });
+          assert.equal(glass.radius, "14px");
+          assert.equal(glass.blur, "blur(14px)");
+          assert.match(glass.background, /0\.98/);
+        }
+        if (name === "dialog") {
+          assert.equal(
+            await content.evaluate(
+              (element) => getComputedStyle(element).borderRadius,
+            ),
+            "22px",
+          );
+          assert.equal(
+            await page
+              .locator(".tv-overlay")
+              .evaluate((element) => getComputedStyle(element).backdropFilter),
+            "blur(14px)",
+          );
+        }
+        if (name === "toast") {
+          assert.equal(
+            await page
+              .locator(".tv-toast")
+              .evaluate((element) => getComputedStyle(element).borderRadius),
+            "22px",
+          );
+        }
         assert(
           await content.evaluate(
-            (element) =>
-              !!element.closest("body") && !element.closest("main"),
+            (element) => !!element.closest("body") && !element.closest("main"),
           ),
           `${name} must portal outside main`,
         );
@@ -189,9 +253,7 @@ try {
             .click();
         else await page.keyboard.press("Escape");
         if (name === "tooltip")
-          await page
-            .getByRole("button", { name: trigger, exact: true })
-            .blur();
+          await page.getByRole("button", { name: trigger, exact: true }).blur();
         await content.waitFor({ state: "hidden" });
         await page.mouse.move(0, 0);
         await page.evaluate(() => new Promise(requestAnimationFrame));
@@ -202,12 +264,78 @@ try {
         width,
         color,
         outline,
+        craft,
         accessibility: "WCAG axe pass",
         overlays: 7,
         errors,
       });
       await page.close();
     }
+  }
+  // Probe the tactile state with motion enabled, then the same held pointer
+  // under reduced motion. This catches specificity regressions in the override.
+  const motionPage = await browser.newPage({
+    viewport: { width: 1440, height: 1000 },
+    reducedMotion: "no-preference",
+  });
+  try {
+    await motionPage.goto(`http://127.0.0.1:${port}/?theme=light`);
+    const button = motionPage.locator("#primary-action");
+    await button.waitFor();
+    const motion = await button.evaluate((element) => ({
+      duration: getComputedStyle(element).transitionDuration,
+      easing: getComputedStyle(element).transitionTimingFunction,
+    }));
+    assert(
+      motion.duration.split(",").every((value) => value.trim() === "0.15s"),
+    );
+    assert(motion.easing.includes("cubic-bezier(0.22, 1, 0.36, 1)"));
+    await button.hover();
+    await motionPage.mouse.down();
+    await motionPage.waitForFunction(
+      () =>
+        Math.abs(
+          new DOMMatrix(
+            getComputedStyle(document.querySelector("#primary-action"))
+              .transform,
+          ).a - 0.98,
+        ) < 0.00001,
+    );
+    const activeTransform = await button.evaluate(
+      (element) => getComputedStyle(element).transform,
+    );
+    await motionPage.emulateMedia({ reducedMotion: "reduce" });
+    await motionPage.waitForFunction(
+      () =>
+        getComputedStyle(document.querySelector("#primary-action"))
+          .transform === "none",
+    );
+    assert.equal(
+      await motionPage
+        .locator(".tv-skeleton")
+        .first()
+        .evaluate((element) => getComputedStyle(element).animationName),
+      "none",
+    );
+    await motionPage.mouse.up();
+    writeFileSync(
+      join(output, "motion-verification.json"),
+      JSON.stringify(
+        {
+          ...motion,
+          activeTransform,
+          reducedMotionTransform: "none",
+          reducedMotionShimmer: "none",
+        },
+        null,
+        2,
+      ) + "\n",
+    );
+    console.log(
+      "PASS 150ms easing, active scale(0.98), and reduced-motion active/shimmer overrides",
+    );
+  } finally {
+    await motionPage.close();
   }
   writeFileSync(
     join(output, "verification.json"),
