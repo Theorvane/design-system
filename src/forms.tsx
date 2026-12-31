@@ -8,6 +8,8 @@ import {
   Slider as Sl,
   Label as L,
   Select as Se,
+  Toggle as T,
+  ToggleGroup as TG,
 } from "radix-ui";
 import { cn } from "./utils.js";
 
@@ -178,6 +180,41 @@ export const Switch = React.forwardRef<
     >
       <S.Thumb className="tv-switch-thumb" />
     </S.Root>
+  );
+});
+export type ToggleProps = React.ComponentPropsWithoutRef<typeof T.Root>;
+export const Toggle = React.forwardRef<
+  React.ComponentRef<typeof T.Root>,
+  ToggleProps
+>(function Toggle({ className, ...props }, ref) {
+  return <T.Root {...props} ref={ref} className={cn("tv-toggle", className)} />;
+});
+export type ToggleGroupProps = React.ComponentPropsWithoutRef<typeof TG.Root>;
+export const ToggleGroup = React.forwardRef<
+  React.ComponentRef<typeof TG.Root>,
+  ToggleGroupProps
+>(function ToggleGroup({ className, ...props }, ref) {
+  return (
+    <TG.Root
+      {...props}
+      ref={ref}
+      className={cn("tv-toggle-group", className)}
+    />
+  );
+});
+export type ToggleGroupItemProps = React.ComponentPropsWithoutRef<
+  typeof TG.Item
+>;
+export const ToggleGroupItem = React.forwardRef<
+  React.ComponentRef<typeof TG.Item>,
+  ToggleGroupItemProps
+>(function ToggleGroupItem({ className, ...props }, ref) {
+  return (
+    <TG.Item
+      {...props}
+      ref={ref}
+      className={cn("tv-toggle-group-item", className)}
+    />
   );
 });
 export const Slider = React.forwardRef<
