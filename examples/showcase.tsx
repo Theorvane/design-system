@@ -60,7 +60,7 @@ function App() {
             </div>
           </header>
           <section className="intro" id="top">
-            <UI.Badge variant="neutral">COMPONENT LIBRARY · 2.4.0</UI.Badge>
+            <UI.Badge variant="neutral">COMPONENT LIBRARY · 2.5.0</UI.Badge>
             <h1>
               Less noise.
               <br />
@@ -69,6 +69,7 @@ function App() {
             <p className="intro-copy">
               Accessible foundations for thoughtful products. Built with Radix,
               Theorvane by default, with six optional familiar palettes.
+              Includes Toggle, ToggleGroup and accessible Slider value text.
             </p>
             <div className="row">
               <UI.Button id="primary-action" onClick={() => setToast(true)}>
@@ -191,8 +192,39 @@ function App() {
                   <UI.Checkbox id="updates" />
                   <UI.Label htmlFor="updates">Keep me updated</UI.Label>
                 </div>
+                <div className="row">
+                  <UI.Toggle defaultPressed>Pin preview</UI.Toggle>
+                  <UI.Toggle disabled>Unavailable</UI.Toggle>
+                </div>
+                <UI.ToggleGroup
+                  type="multiple"
+                  defaultValue={["audio"]}
+                  aria-label="Preview channels"
+                >
+                  <UI.ToggleGroupItem value="video">Video</UI.ToggleGroupItem>
+                  <UI.ToggleGroupItem value="audio">Audio</UI.ToggleGroupItem>
+                  <UI.ToggleGroupItem value="captions" disabled>
+                    Captions
+                  </UI.ToggleGroupItem>
+                </UI.ToggleGroup>
                 <UI.Label htmlFor="volume-label">Preview volume</UI.Label>
-                <UI.Slider aria-label="Preview volume" defaultValue={[65]} />
+                <UI.Slider
+                  aria-label="Preview volume"
+                  data-testid="volume-slider"
+                  defaultValue={[65]}
+                  getValueText={(value) => `${value}%`}
+                />
+                <UI.Label htmlFor="range-label">Export range</UI.Label>
+                <UI.Slider
+                  aria-label="Export range"
+                  data-testid="range-slider"
+                  defaultValue={[20, 70]}
+                  min={0}
+                  max={100}
+                  getValueText={(value, index) =>
+                    `${index === 0 ? "Start" : "End"} ${value}%`
+                  }
+                />
                 <UI.Field
                   label="Project slug"
                   error="This slug is already in use."

@@ -143,7 +143,7 @@ for (const name of Object.keys({ ...base, ...semantics.light })) {
 assert.deepEqual(declarations(theme[1]), expectedBridge);
 const pkg = JSON.parse(read("package.json"));
 assert.equal(pkg.name, "@theorvane/design-system");
-assert.equal(pkg.version, "2.4.0");
+assert.equal(pkg.version, "2.5.0");
 assert.equal(pkg.license, "MIT");
 assert.equal(pkg.peerDependencies.react, "^18.2.0 || ^19.0.0");
 assert.equal(pkg.peerDependencies["react-dom"], "^18.2.0 || ^19.0.0");
