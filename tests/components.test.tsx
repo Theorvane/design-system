@@ -537,6 +537,133 @@ describe("v2.5 Toggle and ToggleGroup", () => {
     expect(toggle).toHaveAttribute("aria-pressed", "true");
     expect(pressed).toHaveBeenCalledWith(true);
   });
+  it("keeps pressed Toggle ARIA and class state inside TooltipTrigger asChild", async () => {
+    const ref = React.createRef<HTMLButtonElement>();
+    const changes = vi.fn();
+    render(
+      <UI.TooltipProvider delayDuration={0}>
+        <UI.Tooltip>
+          <UI.TooltipTrigger asChild>
+            <UI.Toggle ref={ref} defaultPressed onPressedChange={changes}>
+              Pin note
+            </UI.Toggle>
+          </UI.TooltipTrigger>
+          <UI.TooltipContent>Keep this note pinned</UI.TooltipContent>
+        </UI.Tooltip>
+      </UI.TooltipProvider>,
+    );
+    const toggle = screen.getByRole("button", { name: "Pin note" });
+    expect(ref.current).toBe(toggle);
+    expect(toggle).toHaveClass("tv-toggle");
+    expect(toggle).toHaveAttribute("data-state", "closed");
+    expect(toggle).toHaveAttribute("aria-pressed", "true");
+    const user = userEvent.setup();
+    await user.tab();
+    expect(toggle).toHaveFocus();
+    expect(await screen.findByRole("tooltip")).toHaveTextContent(
+      "Keep this note pinned",
+    );
+    expect(toggle).not.toHaveAttribute("data-state", "closed");
+    expect(toggle).toHaveAttribute("aria-pressed", "true");
+    await user.keyboard(" ");
+    expect(toggle).toHaveAttribute("aria-pressed", "false");
+    await user.keyboard("{Enter}");
+    expect(toggle).toHaveAttribute("aria-pressed", "true");
+    expect(changes).toHaveBeenLastCalledWith(true);
+  });
+  it("keeps single ToggleGroupItem aria-checked inside TooltipTrigger asChild", async () => {
+    const ref = React.createRef<HTMLButtonElement>();
+    render(
+      <UI.TooltipProvider delayDuration={0}>
+        <UI.ToggleGroup type="single" defaultValue="cards" aria-label="Tooltip view">
+          <UI.Tooltip>
+            <UI.TooltipTrigger asChild>
+              <UI.ToggleGroupItem ref={ref} value="cards">
+                Cards
+              </UI.ToggleGroupItem>
+            </UI.TooltipTrigger>
+            <UI.TooltipContent>Card view help</UI.TooltipContent>
+          </UI.Tooltip>
+          <UI.Tooltip>
+            <UI.TooltipTrigger asChild>
+              <UI.ToggleGroupItem value="rows">Rows</UI.ToggleGroupItem>
+            </UI.TooltipTrigger>
+            <UI.TooltipContent>Row view help</UI.TooltipContent>
+          </UI.Tooltip>
+        </UI.ToggleGroup>
+      </UI.TooltipProvider>,
+    );
+    const cards = screen.getByRole("radio", { name: "Cards" });
+    const rows = screen.getByRole("radio", { name: "Rows" });
+    expect(ref.current).toBe(cards);
+    expect(cards).toHaveClass("tv-toggle-group-item");
+    expect(cards).toHaveAttribute("data-state", "closed");
+    expect(cards).toHaveAttribute("aria-checked", "true");
+    expect(cards).not.toHaveAttribute("aria-pressed");
+    expect(rows).toHaveAttribute("data-state", "closed");
+    expect(rows).toHaveAttribute("aria-checked", "false");
+    const user = userEvent.setup();
+    await user.tab();
+    expect(cards).toHaveFocus();
+    expect(await screen.findByRole("tooltip")).toHaveTextContent(
+      "Card view help",
+    );
+    expect(cards).not.toHaveAttribute("data-state", "closed");
+    expect(cards).toHaveAttribute("aria-checked", "true");
+    await user.keyboard(" ");
+    expect(cards).toHaveAttribute("aria-checked", "false");
+    await user.keyboard("{Enter}");
+    expect(cards).toHaveAttribute("aria-checked", "true");
+  });
+  it("keeps multiple ToggleGroupItem aria-pressed inside TooltipTrigger asChild", async () => {
+    const ref = React.createRef<HTMLButtonElement>();
+    render(
+      <UI.TooltipProvider delayDuration={0}>
+        <UI.ToggleGroup
+          type="multiple"
+          defaultValue={["active"]}
+          aria-label="Tooltip filters"
+        >
+          <UI.Tooltip>
+            <UI.TooltipTrigger asChild>
+              <UI.ToggleGroupItem ref={ref} value="active">
+                Active
+              </UI.ToggleGroupItem>
+            </UI.TooltipTrigger>
+            <UI.TooltipContent>Show active items</UI.TooltipContent>
+          </UI.Tooltip>
+          <UI.Tooltip>
+            <UI.TooltipTrigger asChild>
+              <UI.ToggleGroupItem value="archived">
+                Archived
+              </UI.ToggleGroupItem>
+            </UI.TooltipTrigger>
+            <UI.TooltipContent>Show archived items</UI.TooltipContent>
+          </UI.Tooltip>
+        </UI.ToggleGroup>
+      </UI.TooltipProvider>,
+    );
+    const active = screen.getByRole("button", { name: "Active" });
+    const archived = screen.getByRole("button", { name: "Archived" });
+    expect(ref.current).toBe(active);
+    expect(active).toHaveAttribute("data-state", "closed");
+    expect(active).toHaveAttribute("aria-pressed", "true");
+    expect(active).not.toHaveAttribute("aria-checked");
+    expect(archived).toHaveAttribute("data-state", "closed");
+    expect(archived).toHaveAttribute("aria-pressed", "false");
+    const user = userEvent.setup();
+    await user.tab();
+    expect(active).toHaveFocus();
+    expect(await screen.findByRole("tooltip")).toHaveTextContent(
+      "Show active items",
+    );
+    expect(active).not.toHaveAttribute("data-state", "closed");
+    expect(active).toHaveAttribute("aria-pressed", "true");
+    await user.keyboard(" ");
+    expect(active).toHaveAttribute("aria-pressed", "false");
+    await user.keyboard("{Enter}");
+    expect(active).toHaveAttribute("aria-pressed", "true");
+  });
   it("defaults Toggle and ToggleGroupItem to non-submit buttons inside forms", async () => {
     const submit = vi.fn();
     const pressed = vi.fn();
@@ -948,6 +1075,50 @@ describe("v2.5 Slider value text enhancement", () => {
     expect(change).toHaveBeenCalledTimes(1);
     expect(change).toHaveBeenCalledWith([41]);
     expect(commit).toHaveBeenCalledWith([41]);
+  });
+  it("tracks uncontrolled slider movement before getValueText is added or changed", async () => {
+    const changes = vi.fn();
+    const { rerender } = render(
+      <UI.Slider aria-label="Volume" defaultValue={[20]} />,
+    );
+    const user = userEvent.setup();
+    await user.tab();
+    await user.keyboard("{ArrowRight}");
+    expect(screen.getByRole("slider")).toHaveAttribute("aria-valuenow", "21");
+    expect(screen.getByRole("slider")).not.toHaveAttribute("aria-valuetext");
+    rerender(
+      <UI.Slider
+        aria-label="Volume"
+        defaultValue={[20]}
+        onValueChange={changes}
+        getValueText={(value) => `${value}%`}
+      />,
+    );
+    expect(screen.getByRole("slider")).toHaveAttribute("aria-valuenow", "21");
+    expect(screen.getByRole("slider")).toHaveAttribute(
+      "aria-valuetext",
+      "21%",
+    );
+    rerender(
+      <UI.Slider
+        aria-label="Volume"
+        defaultValue={[20]}
+        onValueChange={changes}
+        getValueText={(value, index) => `${value} units [${index}]`}
+      />,
+    );
+    expect(screen.getByRole("slider")).toHaveAttribute(
+      "aria-valuetext",
+      "21 units [0]",
+    );
+    await user.keyboard("{ArrowRight}");
+    expect(screen.getByRole("slider")).toHaveAttribute("aria-valuenow", "22");
+    expect(screen.getByRole("slider")).toHaveAttribute(
+      "aria-valuetext",
+      "22 units [0]",
+    );
+    expect(changes).toHaveBeenCalledTimes(1);
+    expect(changes).toHaveBeenCalledWith([22]);
   });
   it("uses controlled values directly and ignores rejected updates for valuetext", async () => {
     const change = vi.fn();

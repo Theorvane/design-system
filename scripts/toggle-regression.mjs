@@ -279,6 +279,128 @@ export async function verifyToggleSlider({ page, theme, width, output }) {
   assert.equal((await measureControl(disabledToggle)).pressed, "false");
   scenarios.push("pointer-keyboard-disabled");
 
+  // TooltipTrigger asChild overwrites data-state with tooltip open state, but
+  // aria-pressed/aria-checked and pressed visual styling must remain intact.
+  const tooltipToggle = page.getByRole("button", {
+    name: "Pin note",
+    exact: true,
+  });
+  const tooltipView = page.getByRole("radiogroup", {
+    name: "Tooltip view",
+    exact: true,
+  });
+  const tooltipCards = tooltipView.getByRole("radio", {
+    name: "Cards",
+    exact: true,
+  });
+  const tooltipRows = tooltipView.getByRole("radio", {
+    name: "Rows",
+    exact: true,
+  });
+  const tooltipFilters = page.getByRole("toolbar", {
+    name: "Tooltip filters",
+    exact: true,
+  });
+  const tooltipActive = tooltipFilters.getByRole("button", {
+    name: "Active",
+    exact: true,
+  });
+  const tooltipArchived = tooltipFilters.getByRole("button", {
+    name: "Archived",
+    exact: true,
+  });
+  for (const [name, locator, pressedAttribute] of [
+    ["Pin note", tooltipToggle, "pressed"],
+    ["Cards", tooltipCards, "checked"],
+    ["Active", tooltipActive, "pressed"],
+  ]) {
+    const control = await measureControl(locator);
+    assert.equal(
+      control.state,
+      "closed",
+      `${label}: ${name} closed tooltip data-state`,
+    );
+    assert.equal(
+      pressedAttribute === "pressed" ? control.pressed : control.checked,
+      "true",
+      `${label}: ${name} must retain its pressed ARIA attribute`,
+    );
+    assert.equal(
+      pressedAttribute === "pressed" ? control.checked : control.pressed,
+      null,
+      `${label}: ${name} must keep its single pressed attribute`,
+    );
+    assert.equal(control.weight, 600);
+    assert.equal(control.backgroundImage, "none");
+    assert.match(control.boxShadow, /inset/);
+    assert.match(control.boxShadow, /2px/);
+    assert(
+      sameColor(control.shadowColorRgb, control.accentMark),
+      `${label}: ${name} tooltip-wrapped inset mark must use --tv-accent-mark`,
+    );
+    assert(control.textContrast >= 4.5, `${label}: ${name} text AA`);
+    assert(control.markContrast >= 3, `${label}: ${name} mark contrast`);
+    assert.notDeepEqual(control.backgroundRgb, control.accentMark);
+  }
+  for (const [name, locator, pressedAttribute] of [
+    ["Rows", tooltipRows, "checked"],
+    ["Archived", tooltipArchived, "pressed"],
+  ]) {
+    const control = await measureControl(locator);
+    assert.equal(
+      control.state,
+      "closed",
+      `${label}: ${name} closed tooltip data-state`,
+    );
+    assert.equal(
+      pressedAttribute === "pressed" ? control.pressed : control.checked,
+      "false",
+      `${label}: ${name} must remain unpressed`,
+    );
+    assert.equal(control.weight, 500);
+    assert.equal(control.boxShadow, "none");
+    assert.equal(control.backgroundImage, "none");
+    assert(control.textContrast >= 4.5, `${label}: ${name} inactive text AA`);
+  }
+  for (const [name, locator, tip, pressedAttribute] of [
+    ["Pin note", tooltipToggle, "Keep this note pinned", "pressed"],
+    ["Cards", tooltipCards, "Card view help", "checked"],
+    ["Active", tooltipActive, "Show active items", "pressed"],
+  ]) {
+    await page.mouse.move(0, 0);
+    await locator.hover();
+    await page.getByText(tip, { exact: true }).waitFor({ state: "visible" });
+    const control = await measureControl(locator);
+    assert.match(
+      control.state,
+      /open/,
+      `${label}: ${name} open tooltip data-state`,
+    );
+    assert.equal(
+      pressedAttribute === "pressed" ? control.pressed : control.checked,
+      "true",
+      `${label}: ${name} must retain pressed ARIA while tooltip is open`,
+    );
+    assert.equal(control.weight, 600);
+    assert.equal(control.backgroundImage, "none");
+    assert.match(control.boxShadow, /inset/);
+    assert.match(control.boxShadow, /2px/);
+    assert(
+      sameColor(control.shadowColorRgb, control.accentMark),
+      `${label}: ${name} open tooltip inset mark must use --tv-accent-mark`,
+    );
+    assert(control.textContrast >= 4.5, `${label}: ${name} open tooltip text AA`);
+    assert(
+      control.markContrast >= 3,
+      `${label}: ${name} open tooltip mark contrast`,
+    );
+    await page.mouse.move(0, 0);
+    await locator.evaluate((element) => element.blur());
+    await page.keyboard.press("Escape");
+    await page.getByText(tip, { exact: true }).waitFor({ state: "hidden" });
+  }
+  scenarios.push("tooltip-pressed");
+
   // Slider value text follows keyboard and pointer updates on actual thumbs.
   assert.equal(await volume.getAttribute("aria-valuenow"), "65");
   assert.equal(await volume.getAttribute("aria-valuetext"), "65%");

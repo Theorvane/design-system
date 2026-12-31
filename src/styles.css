@@ -530,13 +530,17 @@
   border-start-end-radius: calc(var(--tv-ui-radius-sm) - 1px);
   border-end-end-radius: calc(var(--tv-ui-radius-sm) - 1px);
 }
-.tv-toggle:hover:not(:disabled):not([data-disabled]),
-.tv-toggle-group-item:hover:not(:disabled):not([data-disabled]) {
+.tv-toggle:hover:not(:disabled):not([data-disabled]):not([data-state="on"]):not([aria-pressed="true"]):not([aria-checked="true"]),
+.tv-toggle-group-item:hover:not(:disabled):not([data-disabled]):not([data-state="on"]):not([aria-pressed="true"]):not([aria-checked="true"]) {
   background: color-mix(in srgb, var(--tv-fg) 4%, var(--tv-surface));
   color: var(--tv-fg);
 }
 .tv-toggle[data-state="on"],
-.tv-toggle-group-item[data-state="on"] {
+.tv-toggle[aria-pressed="true"],
+.tv-toggle[aria-checked="true"],
+.tv-toggle-group-item[data-state="on"],
+.tv-toggle-group-item[aria-pressed="true"],
+.tv-toggle-group-item[aria-checked="true"] {
   background: color-mix(in srgb, var(--tv-fg) 5%, var(--tv-surface));
   color: var(--tv-fg);
   font-weight: 600;
@@ -1103,7 +1107,11 @@
     border-block-start: 1px solid ButtonText;
   }
   .tv-toggle[data-state="on"],
-  .tv-toggle-group-item[data-state="on"] {
+  .tv-toggle[aria-pressed="true"],
+  .tv-toggle[aria-checked="true"],
+  .tv-toggle-group-item[data-state="on"],
+  .tv-toggle-group-item[aria-pressed="true"],
+  .tv-toggle-group-item[aria-checked="true"] {
     outline: 2px solid Highlight;
     outline-offset: -2px;
     box-shadow: none;

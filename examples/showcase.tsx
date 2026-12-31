@@ -207,6 +207,58 @@ function App() {
                     Captions
                   </UI.ToggleGroupItem>
                 </UI.ToggleGroup>
+                <div className="row">
+                  <UI.Tooltip>
+                    <UI.TooltipTrigger asChild>
+                      <UI.Toggle defaultPressed>Pin note</UI.Toggle>
+                    </UI.TooltipTrigger>
+                    <UI.TooltipContent>Keep this note pinned</UI.TooltipContent>
+                  </UI.Tooltip>
+                  <UI.ToggleGroup
+                    type="single"
+                    defaultValue="cards"
+                    aria-label="Tooltip view"
+                  >
+                    <UI.Tooltip>
+                      <UI.TooltipTrigger asChild>
+                        <UI.ToggleGroupItem value="cards">
+                          Cards
+                        </UI.ToggleGroupItem>
+                      </UI.TooltipTrigger>
+                      <UI.TooltipContent>Card view help</UI.TooltipContent>
+                    </UI.Tooltip>
+                    <UI.Tooltip>
+                      <UI.TooltipTrigger asChild>
+                        <UI.ToggleGroupItem value="rows">
+                          Rows
+                        </UI.ToggleGroupItem>
+                      </UI.TooltipTrigger>
+                      <UI.TooltipContent>Row view help</UI.TooltipContent>
+                    </UI.Tooltip>
+                  </UI.ToggleGroup>
+                  <UI.ToggleGroup
+                    type="multiple"
+                    defaultValue={["active"]}
+                    aria-label="Tooltip filters"
+                  >
+                    <UI.Tooltip>
+                      <UI.TooltipTrigger asChild>
+                        <UI.ToggleGroupItem value="active">
+                          Active
+                        </UI.ToggleGroupItem>
+                      </UI.TooltipTrigger>
+                      <UI.TooltipContent>Show active items</UI.TooltipContent>
+                    </UI.Tooltip>
+                    <UI.Tooltip>
+                      <UI.TooltipTrigger asChild>
+                        <UI.ToggleGroupItem value="archived">
+                          Archived
+                        </UI.ToggleGroupItem>
+                      </UI.TooltipTrigger>
+                      <UI.TooltipContent>Show archived items</UI.TooltipContent>
+                    </UI.Tooltip>
+                  </UI.ToggleGroup>
+                </div>
                 <UI.Label htmlFor="volume-label">Preview volume</UI.Label>
                 <UI.Slider
                   aria-label="Preview volume"

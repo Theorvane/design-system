@@ -4,7 +4,7 @@ Drop-in React + TypeScript components built on [Radix UI Primitives](https://www
 
 ## Component preview
 
-The real v2.5.0 Radix showcase: calm neutral surfaces, rounded controls, pressed Toggle states and accessible Slider value text, with Signal Magenta reserved for emphasis. These are library screenshots, not claims of downstream product adoption.
+The real v2.4.0 Radix showcase screenshots: calm neutral surfaces, rounded controls, and Signal Magenta reserved for emphasis. Version 2.5.0 adds Toggle, ToggleGroup and Slider value text previews in the generated verification artifact; the images above retain their v2.4.0 provenance. These are library screenshots, not claims of downstream product adoption.
 
 | Light | Dark |
 | --- | --- |
@@ -308,7 +308,7 @@ import { Toggle, ToggleGroup, ToggleGroupItem, Slider } from '@theorvane/design-
 
 `Slider` accepts optional `getValueText(value, index): string`. It writes `aria-valuetext` on every actual `Sl.Thumb` while leaving numeric `aria-valuenow` intact, uses controlled values directly, tracks uncontrolled keyboard/pointer updates from `defaultValue` or `min`, preserves `onValueChange` / `onValueCommit` callbacks once, and keeps existing thumb count, `name` and `aria-label` / `aria-labelledby` behavior. Without a formatter the attribute is absent. Media units, duration formatting and business ranges belong to the consuming application.
 
-Toggle and group states use a flat neutral hover/selected wash from `--tv-fg`, a persistent `inset 2px --tv-accent-mark` and weight change for `data-state="on"`, and an outside `2px --tv-ring` focus outline. CSS consumes semantic variables only, so all seven presets work in light and dark modes; reduced-motion and forced-colors preferences are supported.
+Toggle and group states use a flat neutral hover/selected wash from `--tv-fg`, a persistent `inset 2px --tv-accent-mark` and weight change for `data-state="on"`, and an outside `2px --tv-ring` focus outline. Pressed styling also keys off `aria-pressed="true"` and `aria-checked="true"`, so wrapping a `Toggle` or `ToggleGroupItem` in `TooltipTrigger asChild` keeps its pressed visuals while the tooltip overwrites `data-state` between `closed` and open states. CSS consumes semantic variables only, so all seven presets work in light and dark modes; reduced-motion and forced-colors preferences are supported.
 
 ### Toasts and composition
 

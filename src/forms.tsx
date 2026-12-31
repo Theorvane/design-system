@@ -245,7 +245,7 @@ export const Slider = React.forwardRef<
   );
   const current = value ?? uncontrolled;
   const handleValueChange =
-    onValueChange || (getValueText && value === undefined)
+    value === undefined || onValueChange
       ? (next: number[]) => {
           if (value === undefined) setUncontrolled(next);
           onValueChange?.(next);
