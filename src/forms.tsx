@@ -217,26 +217,47 @@ export const ToggleGroupItem = React.forwardRef<
     />
   );
 });
+export interface SliderProps
+  extends React.ComponentPropsWithoutRef<typeof Sl.Root> {
+  getValueText?: (value: number, index: number) => string;
+}
 export const Slider = React.forwardRef<
   React.ComponentRef<typeof Sl.Root>,
-  React.ComponentPropsWithoutRef<typeof Sl.Root>
+  SliderProps
 >(function Slider(
   {
     className,
     defaultValue,
     value,
+    min,
+    getValueText,
+    onValueChange,
     "aria-label": label,
     "aria-labelledby": labelledBy,
     ...props
   },
   ref,
 ) {
-  const count = (value ?? defaultValue ?? [0]).length;
+  const initial = value ?? defaultValue ?? [min ?? 0];
+  const count = initial.length;
+  const [uncontrolled, setUncontrolled] = React.useState<number[]>(() =>
+    defaultValue ? [...defaultValue] : Array(count).fill(min ?? 0),
+  );
+  const current = value ?? uncontrolled;
+  const handleValueChange =
+    onValueChange || (getValueText && value === undefined)
+      ? (next: number[]) => {
+          if (value === undefined) setUncontrolled(next);
+          onValueChange?.(next);
+        }
+      : undefined;
   return (
     <Sl.Root
       {...props}
+      min={min}
       value={value}
       defaultValue={defaultValue}
+      onValueChange={handleValueChange}
       ref={ref}
       className={cn("tv-slider", className)}
     >
@@ -250,6 +271,11 @@ export const Slider = React.forwardRef<
             label ? (count > 1 ? `${label} ${index + 1}` : label) : undefined
           }
           aria-labelledby={labelledBy}
+          aria-valuetext={
+            getValueText
+              ? getValueText(current[index] ?? min ?? 0, index)
+              : undefined
+          }
           className="tv-slider-thumb"
         />
       ))}
