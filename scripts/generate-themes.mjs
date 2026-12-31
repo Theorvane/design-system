@@ -101,7 +101,7 @@ const metadata = entries.map(({ id, label, description, variants }) => ({
 const outputs = new Map([
   [
     "themes/themes.json",
-    JSON.stringify({ version: "2.4.0", themes: entries }, null, 2) + "\n",
+    JSON.stringify({ version: "2.5.0", themes: entries }, null, 2) + "\n",
   ],
   [
     "themes/all.css",

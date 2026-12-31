@@ -7,6 +7,7 @@ import { mkdirSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { runLayerRegression } from "./layer-regression.mjs";
 import { verifyTabSelection } from "./tab-regression.mjs";
+import { verifyToggleSlider } from "./toggle-regression.mjs";
 import { runThemeBrowser } from "./theme-browser.mjs";
 
 const require = createRequire(import.meta.url);
@@ -53,9 +54,12 @@ const server = createServer((req, res) => {
 });
 await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const port = server.address().port;
-const browser = await chromium.launch();
+const browser = await chromium.launch({
+  channel: process.env.THEORVANE_BROWSER_CHANNEL || undefined,
+});
 const results = [];
 const tabResults = [];
+const toggleResults = [];
 try {
   await runThemeBrowser({ browser, url: `http://127.0.0.1:${port}`, output });
   await runLayerRegression({
@@ -182,6 +186,13 @@ try {
       tabResults.push(
         ...(await verifyTabSelection({ page, theme, width, output })),
       );
+      const toggleResult = await verifyToggleSlider({
+        page,
+        theme,
+        width,
+        output,
+      });
+      toggleResults.push({ theme, width, ...toggleResult });
       await primary.focus();
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.screenshot({
@@ -308,6 +319,7 @@ try {
         color,
         outline,
         craft,
+        toggles: toggleResult.scenarios.length,
         accessibility: "WCAG axe pass",
         overlays: 7,
         errors,
@@ -333,6 +345,25 @@ try {
       motion.duration.split(",").every((value) => value.trim() === "0.15s"),
     );
     assert(motion.easing.includes("cubic-bezier(0.22, 1, 0.36, 1)"));
+    const toggleMotion = await motionPage
+      .locator(".tv-toggle")
+      .first()
+      .evaluate((element) => {
+        const css = getComputedStyle(element);
+        return {
+          duration: css.transitionDuration,
+          shadow: css.boxShadow,
+          weight: css.fontWeight,
+        };
+      });
+    assert(
+      toggleMotion.duration
+        .split(",")
+        .every((value) => parseFloat(value) === 0.15),
+    );
+    assert.match(toggleMotion.shadow, /inset/);
+    assert.match(toggleMotion.shadow, /2px/);
+    assert.equal(toggleMotion.weight, "600");
     await button.hover();
     await motionPage.mouse.down();
     await motionPage.waitForFunction(
@@ -360,22 +391,47 @@ try {
         .evaluate((element) => getComputedStyle(element).animationName),
       "none",
     );
+    assert.equal(
+      await motionPage
+        .locator(".tv-toggle")
+        .first()
+        .evaluate((element) => getComputedStyle(element).transitionDuration),
+      "0s",
+    );
+    await motionPage.emulateMedia({ forcedColors: "active" });
+    const forcedToggle = await motionPage
+      .locator(".tv-toggle[data-state='on']")
+      .first()
+      .evaluate((element) => {
+        const css = getComputedStyle(element);
+        return {
+          outlineStyle: css.outlineStyle,
+          outlineWidth: css.outlineWidth,
+          boxShadow: css.boxShadow,
+        };
+      });
+    assert.equal(forcedToggle.outlineStyle, "solid");
+    assert.equal(forcedToggle.outlineWidth, "2px");
+    assert.equal(forcedToggle.boxShadow, "none");
     await motionPage.mouse.up();
     writeFileSync(
       join(output, "motion-verification.json"),
       JSON.stringify(
         {
           ...motion,
+          toggleMotion,
+          forcedToggle,
           activeTransform,
           reducedMotionTransform: "none",
           reducedMotionShimmer: "none",
+          reducedMotionToggleTransition: "0s",
         },
         null,
         2,
       ) + "\n",
     );
     console.log(
-      "PASS 150ms easing, active scale(0.98), and reduced-motion active/shimmer overrides",
+      "PASS 150ms easing, active scale(0.98), toggle motion, and reduced-motion active/shimmer/toggle overrides",
     );
   } finally {
     await motionPage.close();
@@ -388,8 +444,12 @@ try {
     join(output, "tabs-verification.json"),
     JSON.stringify(tabResults, null, 2) + "\n",
   );
+  writeFileSync(
+    join(output, "toggles-verification.json"),
+    JSON.stringify(toggleResults, null, 2) + "\n",
+  );
   console.log(
-    `PASS Chromium: four light/dark desktop/mobile views, 28 portal states, focus, reduced motion, axe, zero overflow/errors; ${readdirSync(output).filter((path) => path.endsWith(".png")).length} screenshots in ${output}`,
+    `PASS Chromium: four light/dark desktop/mobile views, ${toggleResults.length} Toggle/ToggleGroup/Slider states, 28 portal states, focus, reduced motion, axe, zero overflow/errors; ${readdirSync(output).filter((path) => path.endsWith(".png")).length} screenshots in ${output}`,
   );
 } finally {
   await browser.close();

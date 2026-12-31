@@ -8,6 +8,8 @@ import {
   Slider as Sl,
   Label as L,
   Select as Se,
+  Toggle as T,
+  ToggleGroup as TG,
 } from "radix-ui";
 import { cn } from "./utils.js";
 
@@ -180,26 +182,82 @@ export const Switch = React.forwardRef<
     </S.Root>
   );
 });
+export type ToggleProps = React.ComponentPropsWithoutRef<typeof T.Root>;
+export const Toggle = React.forwardRef<
+  React.ComponentRef<typeof T.Root>,
+  ToggleProps
+>(function Toggle({ className, ...props }, ref) {
+  return <T.Root {...props} ref={ref} className={cn("tv-toggle", className)} />;
+});
+export type ToggleGroupProps = React.ComponentPropsWithoutRef<typeof TG.Root>;
+export const ToggleGroup = React.forwardRef<
+  React.ComponentRef<typeof TG.Root>,
+  ToggleGroupProps
+>(function ToggleGroup({ className, ...props }, ref) {
+  return (
+    <TG.Root
+      {...props}
+      ref={ref}
+      className={cn("tv-toggle-group", className)}
+    />
+  );
+});
+export type ToggleGroupItemProps = React.ComponentPropsWithoutRef<
+  typeof TG.Item
+>;
+export const ToggleGroupItem = React.forwardRef<
+  React.ComponentRef<typeof TG.Item>,
+  ToggleGroupItemProps
+>(function ToggleGroupItem({ className, ...props }, ref) {
+  return (
+    <TG.Item
+      {...props}
+      ref={ref}
+      className={cn("tv-toggle-group-item", className)}
+    />
+  );
+});
+export interface SliderProps
+  extends React.ComponentPropsWithoutRef<typeof Sl.Root> {
+  getValueText?: (value: number, index: number) => string;
+}
 export const Slider = React.forwardRef<
   React.ComponentRef<typeof Sl.Root>,
-  React.ComponentPropsWithoutRef<typeof Sl.Root>
+  SliderProps
 >(function Slider(
   {
     className,
     defaultValue,
     value,
+    min,
+    getValueText,
+    onValueChange,
     "aria-label": label,
     "aria-labelledby": labelledBy,
     ...props
   },
   ref,
 ) {
-  const count = (value ?? defaultValue ?? [0]).length;
+  const initial = value ?? defaultValue ?? [min ?? 0];
+  const count = initial.length;
+  const [uncontrolled, setUncontrolled] = React.useState<number[]>(() =>
+    defaultValue ? [...defaultValue] : Array(count).fill(min ?? 0),
+  );
+  const current = value ?? uncontrolled;
+  const handleValueChange =
+    value === undefined || onValueChange
+      ? (next: number[]) => {
+          if (value === undefined) setUncontrolled(next);
+          onValueChange?.(next);
+        }
+      : undefined;
   return (
     <Sl.Root
       {...props}
+      min={min}
       value={value}
       defaultValue={defaultValue}
+      onValueChange={handleValueChange}
       ref={ref}
       className={cn("tv-slider", className)}
     >
@@ -213,6 +271,11 @@ export const Slider = React.forwardRef<
             label ? (count > 1 ? `${label} ${index + 1}` : label) : undefined
           }
           aria-labelledby={labelledBy}
+          aria-valuetext={
+            getValueText
+              ? getValueText(current[index] ?? min ?? 0, index)
+              : undefined
+          }
           className="tv-slider-thumb"
         />
       ))}

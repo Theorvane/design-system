@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createRequire } from "node:module";
 import { verifyTabSelection } from "./tab-regression.mjs";
+import { verifyToggleSlider } from "./toggle-regression.mjs";
 import { mix } from "./theme-colors.mjs";
 
 const require = createRequire(import.meta.url);
@@ -87,6 +88,12 @@ export async function runThemeBrowser({ browser, url, output }) {
                   output,
                 })
               : [];
+          const toggles = await verifyToggleSlider({
+            page,
+            theme: entry.id + "-" + mode,
+            width,
+            output,
+          });
           await page.locator("#primary-action").focus();
           await page.evaluate(() => window.scrollTo(0, 0));
           const screenshot = `${entry.id}-${mode}-${width}.png`;
@@ -217,6 +224,7 @@ export async function runThemeBrowser({ browser, url, output }) {
             screenshot,
             semanticVariables: 23,
             tabs: tabs.length,
+            toggles: toggles.scenarios.length,
             automaticMode: true,
             explicitMode: true,
             legacyDark: true,

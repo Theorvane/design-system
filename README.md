@@ -1,10 +1,10 @@
-# Theorvane React components · 2.4.0
+# Theorvane React components · 2.5.0
 
-Drop-in React + TypeScript components built on [Radix UI Primitives](https://www.radix-ui.com/primitives), styled with the unchanged Signal Magenta/Pink v2 tokens. Version 2.4.0 adds opt-in theme presets and GitHub Packages release preparation while preserving the approved v2.3.0 calm-flat default, component APIs and canonical v2 tokens.
+Drop-in React + TypeScript components built on [Radix UI Primitives](https://www.radix-ui.com/primitives), styled with the unchanged Signal Magenta/Pink v2 tokens. Version 2.5.0 adds reusable `Toggle`, `ToggleGroup` / `ToggleGroupItem` and an optional Slider `getValueText(value, index)` formatter while preserving the approved v2.3.0 calm-flat default, v2.4.0 themes, existing component APIs and canonical v2 tokens.
 
 ## Component preview
 
-The real v2.4.0 Radix showcase: calm neutral surfaces, rounded controls, and Signal Magenta reserved for emphasis. These are library screenshots, not claims of downstream product adoption.
+The real v2.4.0 Radix showcase screenshots: calm neutral surfaces, rounded controls, and Signal Magenta reserved for emphasis. Version 2.5.0 adds Toggle, ToggleGroup and Slider value text previews in the generated verification artifact; the images above retain their v2.4.0 provenance. These are library screenshots, not claims of downstream product adoption.
 
 | Light | Dark |
 | --- | --- |
@@ -26,7 +26,7 @@ The approved **Theorvane v2.3 calm-flat** presentation remains the default. Six 
 | `gruvbox` | Light / Dark | `/themes/gruvbox.css` |
 | `solarized` | Light / Dark | `/themes/solarized.css` |
 
-The full prefix is `@theorvane/design-system`. `/themes/all.css` imports the reference adapter plus all six presets. Default component CSS imports only canonical tokens and the Theorvane named-mode adapter; **no famous-preset CSS is included unless imported**. Metadata/helpers import no CSS and are available independently at `/themes`. All 127 existing runtime exports remain, with additive `THEMES` and `applyTheme` exports (129 total).
+The full prefix is `@theorvane/design-system`. `/themes/all.css` imports the reference adapter plus all six presets. Default component CSS imports only canonical tokens and the Theorvane named-mode adapter; **no famous-preset CSS is included unless imported**. Metadata/helpers import no CSS and are available independently at `/themes`. All 127 baseline runtime exports and the v2.4 theme helpers remain, with additive `Toggle`, `ToggleGroup` and `ToggleGroupItem` exports (132 total).
 
 ### Switching themes in React / Next.js
 
@@ -77,7 +77,7 @@ Publishing is **prepared but has not been executed by this change**. After an ap
 
 ```sh
 # Set NODE_AUTH_TOKEN through your secret manager or private shell environment.
-npm install @theorvane/design-system@2.4.0
+npm install @theorvane/design-system@2.5.0
 ```
 
 For local/external consumers, use a GitHub personal access token **classic** with `read:packages` and appropriate package access. Keep the actual token out of Git, lockfiles, Docker build arguments and logs. Vercel/external CI should provide `NODE_AUTH_TOKEN` as a private build secret, never a client/public environment variable. Restrict it to required environments and follow organization access/SSO policies.
@@ -137,7 +137,7 @@ npm ci
 npm run build
 npm pack
 # In the consuming application:
-npm install /path/to/theorvane-design-system-2.4.0.tgz
+npm install /path/to/theorvane-design-system-2.5.0.tgz
 ```
 
 Peer dependencies: **React and React DOM `^18.2.0 || ^19.0.0`**. Both React 18 and 19 are tested with strict TypeScript and server rendering. Use the same React version for both peers. Components ship as strict ESM JavaScript and `.d.ts` declarations; there is no CommonJS entry. Radix, CVA, clsx, and tailwind-merge are declared runtime dependencies. No fonts or icon package is required.
@@ -239,7 +239,7 @@ All DOM-facing wrappers forward refs and preserve the corresponding Radix or nat
 | Identity and surfaces | `Badge` (neutral/brand/success/warning/danger/info), `Avatar` + `AvatarImage` / `AvatarFallback`, `Separator`, `Kbd`, `Card` + `CardHeader` / `CardTitle` / `CardDescription` / `CardContent` / `CardFooter` |
 | Loading | `Skeleton`, `Spinner` (screen-reader label), determinate/indeterminate `Progress` |
 | Text fields | `Input`, `Textarea`, Radix `Label`, `Field` with label/description/error/required |
-| Choice controls | Radix `Checkbox`, `RadioGroup` + `RadioGroupItem`, `Switch`, `Slider` (one or multiple thumbs; horizontal/vertical) |
+| Choice controls | Radix `Checkbox`, `RadioGroup` + `RadioGroupItem`, `Switch`, `Toggle`, `ToggleGroup` + `ToggleGroupItem`, `Slider` (one or multiple thumbs; horizontal/vertical; optional `getValueText`) |
 | Select | `Select`, `SelectTrigger`, `SelectValue`, `SelectContent`, `SelectGroup`, `SelectLabel`, `SelectItem`, `SelectSeparator` |
 | Dialog | `Dialog`, `DialogTrigger`, `DialogContent`, `DialogTitle`, `DialogDescription`, `DialogClose` |
 | Alert dialog | `AlertDialog`, `AlertDialogTrigger`, `AlertDialogContent`, `AlertDialogTitle`, `AlertDialogDescription`, `AlertDialogAction`, `AlertDialogCancel` |
@@ -274,6 +274,42 @@ import { Field, Input, Select, SelectTrigger, SelectValue, SelectContent,
 
 Loading buttons retain their accessible name, set `aria-busy`, and block activation. Disabled slotted links retain discoverability with `aria-disabled` and block click/keyboard activation. Provide visible loading or error text for longer operations; a `Skeleton` is decorative, so mark its containing region `aria-busy` and provide a label as appropriate.
 
+### Toggles, groups and slider value text
+
+`Toggle` is an independent pressed action with `pressed` / `defaultPressed` / `onPressedChange(boolean)`. Use `Switch` for an on/off setting and `Checkbox` for a form boolean. `ToggleGroup` supports `type="multiple"` with `string[]` and `type="single"` with `string`; `value` / `defaultValue` / `onValueChange`, `disabled`, `orientation`, `dir`, `loop` and `rovingFocus` are forwarded. Each `ToggleGroupItem` requires a unique string `value`; single groups allow an empty string when the selected item is deselected. Keep required single choices on `RadioGroup`. Toggles default to non-submit buttons (`type="button"`), forward refs/native props, retain `asChild` and `data-state` / `data-disabled`, and compose `className` through `cn`. Supply accessible names and localized counts in the application, label icon-only items, and avoid nested buttons.
+
+```tsx
+import { Toggle, ToggleGroup, ToggleGroupItem, Slider } from '@theorvane/design-system';
+
+<Toggle defaultPressed>Pin preview</Toggle>
+
+<ToggleGroup type="multiple" defaultValue={['audio']} aria-label="Preview channels">
+  <ToggleGroupItem value="video">Video</ToggleGroupItem>
+  <ToggleGroupItem value="audio">Audio</ToggleGroupItem>
+  <ToggleGroupItem value="captions" disabled>Captions</ToggleGroupItem>
+</ToggleGroup>
+
+<ToggleGroup type="single" defaultValue="grid" aria-label="Layout">
+  <ToggleGroupItem value="grid">Grid</ToggleGroupItem>
+  <ToggleGroupItem value="list">List</ToggleGroupItem>
+</ToggleGroup>
+
+<Slider
+  aria-label="Preview volume"
+  defaultValue={[65]}
+  getValueText={(value) => `${value}%`}
+/>
+<Slider
+  aria-label="Export range"
+  defaultValue={[20, 70]}
+  getValueText={(value, index) => `${index === 0 ? 'Start' : 'End'} ${value}%`}
+/>
+```
+
+`Slider` accepts optional `getValueText(value, index): string`. It writes `aria-valuetext` on every actual `Sl.Thumb` while leaving numeric `aria-valuenow` intact, uses controlled values directly, tracks uncontrolled keyboard/pointer updates from `defaultValue` or `min`, preserves `onValueChange` / `onValueCommit` callbacks once, and keeps existing thumb count, `name` and `aria-label` / `aria-labelledby` behavior. Without a formatter the attribute is absent. Media units, duration formatting and business ranges belong to the consuming application.
+
+Toggle and group states use a flat neutral hover/selected wash from `--tv-fg`, a persistent `inset 2px --tv-accent-mark` and weight change for `data-state="on"`, and an outside `2px --tv-ring` focus outline. Pressed styling also keys off `aria-pressed="true"` and `aria-checked="true"`, so wrapping a `Toggle` or `ToggleGroupItem` in `TooltipTrigger asChild` keeps its pressed visuals while the tooltip overwrites `data-state` between `closed` and open states. CSS consumes semantic variables only, so all seven presets work in light and dark modes; reduced-motion and forced-colors preferences are supported.
+
 ### Toasts and composition
 
 ```tsx
@@ -304,7 +340,7 @@ The 70 existing text-contrast assertions are unchanged. Eighteen additional asse
 
 ## Verification and preview
 
-`npm test` builds ESM/declarations, checks token parity and 70 text + 18 non-text contrasts, then runs Vitest/Testing Library interaction and axe structural tests. `npm run test:pack` creates a tarball, verifies only intended files ship, installs it into an isolated consumer, and checks strict TypeScript + ESM/SSR/CSS/JSON with both React 18 and 19. `npm run test:browser` builds the **real packaged components** into a standalone preview, runs Chromium at 1440px and 390px in both themes, and checks computed colors, keyboard focus rings, reduced motion, axe WCAG rules, portal placement, overflow, and console errors.
+`npm test` builds ESM/declarations, checks token parity and 70 text + 18 non-text contrasts, then runs Vitest/Testing Library interaction and axe structural tests. `npm run test:pack` creates a tarball, verifies only intended files ship, installs it into an isolated consumer, and checks strict TypeScript union declarations + ESM/SSR/CSS/JSON with both React 18 and 19. `npm run test:browser` builds the **real packaged components** into a standalone preview, runs Chromium at 1440px and 390px in both themes and all seven presets × light/dark, and checks computed colors, Toggle/ToggleGroup pressed/focus/disabled states, Slider keyboard/pointer seek with `aria-valuetext`, 200% zoom, keyboard focus rings, reduced motion, forced colors, axe WCAG rules, portal placement, overflow, and console errors.
 
 The browser test saves `artifacts/preview/preview.html`, screenshots, and `verification.json`. Override output with `THEORVANE_PREVIEW_DIR`. The HTML is self-contained and interactive; open it directly to inspect the library. CI uploads this preview as the `component-preview` artifact. Browser tests require Playwright Chromium; on Linux install with `npx playwright install --with-deps chromium --only-shell`. These checks cover the showcase and documented compositions, not every downstream application state or arbitrary token combination.
 
@@ -316,7 +352,7 @@ The same Chromium run also checks 12 nested-portal configurations (both themes a
 - **IAMRouter:** start with provider forms, navigation, status badges, menus, and Playground actions. Keep upstream health meanings separate from brand color.
 - **OpenScene:** preserve the dark editing canvas, timeline controls, shortcuts, and existing release gates. **OpenScene 0.12.0 stays held**; adopting components does not authorize a release.
 
-Existing token-only imports keep working. Package version **2.4.0** adds optional themes and release preparation to the calm-flat presentation; canonical token metadata deliberately remains **2.0.0**. No product repository or live service is changed by this package. No npm publication is performed. The package remains MIT licensed.
+Existing token-only imports keep working. Package version **2.5.0** adds Toggle, ToggleGroup and Slider value text to the calm-flat presentation and optional themes; canonical token metadata deliberately remains **2.0.0**. No product repository or live service is changed by this package. No npm publication is performed. The package remains MIT licensed.
 
 ---
 
